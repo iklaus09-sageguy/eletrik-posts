@@ -85,6 +85,13 @@ def ja_publicados():
         data = graph("GET", f"{IG_USER}/media", dict(params, after=nxt))
 
 
+def ultimo_post():
+    data = graph("GET", f"{IG_USER}/media", {"fields": "timestamp", "limit": "1"}).get("data", [])
+    if not data:
+        return datetime.datetime(2000, 1, 1, tzinfo=datetime.timezone.utc)
+    return datetime.datetime.strptime(data[0]["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+
+
 def legenda_de(item):
     return (ROOT / item["pasta"] / "legenda.txt").read_text().strip()
 
@@ -157,8 +164,26 @@ def main():
     candidatos.sort(key=lambda i: i["status"] == "erro")  # pendentes primeiro, erros antigos por ultimo
     # Alternancia: execucao da manha (antes das 12h de Brasilia) publica video,
     # a da tarde publica carrossel. Se faltar um tipo, usa o outro.
-    hora_br = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).hour
+    BR = datetime.timezone(datetime.timedelta(hours=-3))
+    agora_br = datetime.datetime.now(BR)
+    hora_br = agora_br.hour
     preferido = "video" if hora_br < 12 else "carrossel"
+    if "--agenda" in sys.argv:
+        # Horarios: 8h (video) e 18h (carrossel). A tarefa roda varias vezes por
+        # dia; cada execucao so publica se o horario atual ainda nao teve post.
+        # Assim, se uma execucao falhar (ex.: limite de uso), a seguinte recupera.
+        m = agora_br.hour * 60 + agora_br.minute
+        if m >= 17 * 60 + 30:
+            inicio, preferido = agora_br.replace(hour=17, minute=30, second=0, microsecond=0), "carrossel"
+        elif m >= 7 * 60 + 30:
+            inicio, preferido = agora_br.replace(hour=7, minute=30, second=0, microsecond=0), "video"
+        else:
+            print("NADA A FAZER: fora do horario de postagem")
+            return
+        if ultimo_post() >= inicio:
+            print("NADA A FAZER: o horario de", inicio.strftime("%Hh%M"), "ja tem post")
+            return
+        print("horario", inicio.strftime("%Hh%M"), "sem post: publicando", preferido)
     if "--tipo" in sys.argv:
         preferido = sys.argv[sys.argv.index("--tipo") + 1]
     candidatos.sort(key=lambda i: i["tipo"] != preferido)  # sort estavel: mantem a ordem dentro de cada grupo
