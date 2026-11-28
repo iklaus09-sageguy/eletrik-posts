@@ -147,7 +147,7 @@
     "pasta": "videos/23-carro-eletrico",
     "tipo": "video",
     "arquivo": "videos/23-carro-eletrico/video.mp4",
-    "status": "pendente"
+    "status": "publicado"
   },
   {
     "pasta": "videos/24-maquina-lavar",
@@ -309,7 +309,7 @@
     "pasta": "carrosseis/001-disjuntor-termomagnetico",
     "tipo": "carrossel",
     "arquivo": "carrosseis/001-disjuntor-termomagnetico",
-    "status": "pendente"
+    "status": "publicado"
   },
   {
     "pasta": "carrosseis/002-interruptor-dr",
@@ -324,7 +324,10 @@
     "pasta": "carrosseis/003-solar-e-calor",
     "tipo": "carrossel",
     "arquivo": "carrosseis/003-solar-e-calor",
-    "status": "pendente"
+    "status": "publicado",
+    "publicado_em": "2026-11-28T21:32:51+00:00",
+    "media_id": "18099743294395762",
+    "link": "https://www.instagram.com/p/DgTOsxIja9M/"
   },
   {
     "pasta": "carrosseis/004-multimetro",
