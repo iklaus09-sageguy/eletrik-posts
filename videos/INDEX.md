@@ -51,6 +51,10 @@
 | 47 | Disjuntor caiu e não volta: o que fazer | 1min41 | `videos/47-disjuntor-nao-volta/video.mp4` |
 | 48 | Ar-condicionado inverter compensa? | 1min42 | `videos/48-ar-inverter/video.mp4` |
 | 49 | Geladeira: 5 erros que aumentam a conta | 1min41 | `videos/49-geladeira-erros/video.mp4` |
+| 50 | ☀️ Placa solar perde força com o tempo? | 1min42 | `videos/50-solar-degradacao/video.mp4` |
+| 51 | Chuveiro: qual fio e qual disjuntor usar | 1min32 | `videos/51-chuveiro-fio/video.mp4` |
+| 52 | Quanto gastam o videogame e o PC gamer? | 1min37 | `videos/52-pc-gamer/video.mp4` |
+| 53 | Lâmpada fantasma: acesa com tudo desligado | 1min34 | `videos/53-lampada-fantasma/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
