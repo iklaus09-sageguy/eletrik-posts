@@ -55,6 +55,10 @@
 | 51 | Chuveiro: qual fio e qual disjuntor usar | 1min32 | `videos/51-chuveiro-fio/video.mp4` |
 | 52 | Quanto gastam o videogame e o PC gamer? | 1min37 | `videos/52-pc-gamer/video.mp4` |
 | 53 | Lâmpada fantasma: acesa com tudo desligado | 1min34 | `videos/53-lampada-fantasma/video.mp4` |
+| 54 | ☀️ Inversor solar: o que é e quanto dura | 1min41 | `videos/54-inversor-solar/video.mp4` |
+| 55 | Interruptor paralelo: luz de dois lugares | 1min48 | `videos/55-three-way/video.mp4` |
+| 56 | Cooktop de indução: não vai na tomada | 1min46 | `videos/56-cooktop-inducao/video.mp4` |
+| 57 | Tomada no banheiro: onde pode? | 1min43 | `videos/57-tomada-banheiro/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
