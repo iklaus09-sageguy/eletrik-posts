@@ -59,6 +59,10 @@
 | 55 | Interruptor paralelo: luz de dois lugares | 1min48 | `videos/55-three-way/video.mp4` |
 | 56 | Cooktop de indução: não vai na tomada | 1min46 | `videos/56-cooktop-inducao/video.mp4` |
 | 57 | Tomada no banheiro: onde pode? | 1min43 | `videos/57-tomada-banheiro/video.mp4` |
+| 58 | ☀️ Créditos de energia solar: como funciona | 1min41 | `videos/58-creditos-solar/video.mp4` |
+| 59 | Torneira elétrica: consumo e cuidados | 1min39 | `videos/59-torneira-eletrica/video.mp4` |
+| 60 | Sensor de presença economiza mesmo? | 1min44 | `videos/60-sensor-presenca/video.mp4` |
+| 61 | Caixa do medidor esquentando: não é normal | 1min36 | `videos/61-padrao-entrada/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
