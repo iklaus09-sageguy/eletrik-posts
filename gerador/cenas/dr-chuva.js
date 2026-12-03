@@ -1,0 +1,36 @@
+/* EletriK - DR desarmando com chuva */
+const dr = (id) => `<rect x="-90" y="-120" width="180" height="240" rx="16" fill="#fff" class="ol"/><rect x="-60" y="-90" width="120" height="80" rx="10" fill="#EEF1FA" class="ol" style="stroke-width:4"/><rect x="-20" y="-80" width="40" height="60" rx="8" fill="${K.blue}"/>${T(0,40,40,'DR',{c:'r9',fill:K.navy})}<rect x="-30" y="70" width="60" height="30" rx="8" fill="${K.orange}" class="ol" style="stroke-width:3"/>${T(0,92,18,'TESTE',{c:'r9',fill:'#fff'})}`;
+const cloud = () => `<path d="M-90,20 A45,45 0 0 1 -60,-40 A60,60 0 0 1 50,-50 A45,45 0 0 1 100,20 Z" fill="#9AA3BD" class="ol"/>${[-50,0,50].map(x=>`<path d="M${x},40 l-12,34" stroke="#5BB6F0" stroke-width="9" stroke-linecap="round"/>`).join('')}`;
+const extOut = (wet) => `<rect x="-60" y="-70" width="120" height="140" rx="16" fill="#fff" class="ol"/><circle cx="-20" cy="0" r="10" fill="${K.navy}"/><circle cx="20" cy="0" r="10" fill="${K.navy}"/>${wet?[[-40,-90],[30,-100],[60,-60]].map(([x,y])=>`<path d="M${x},${y} c8,12 10,18 10,24 a10,10 0 0 1 -20,0 c0,-6 2,-12 10,-24z" fill="#5BB6F0" class="ol" style="stroke-width:3"/>`).join(''):''}`;
+const ground = () => `<path d="M0,-30 V0 M-36,0 H36 M-24,14 H24 M-12,28 H12" stroke="${K.navy}" stroke-width="7" stroke-linecap="round"/>`;
+const detective = () => `<circle cx="-20" cy="-20" r="46" fill="#fff" class="ol" style="stroke-width:8"/><path d="M14,14 L60,60" stroke="${K.navy}" stroke-width="18" stroke-linecap="round"/>`;
+const SU=[['tomada ou luz externa',`<g transform="scale(.42)">${extOut(true)}</g>`],['caixa no chão com água',`<rect x="-30" y="-20" width="60" height="40" rx="6" fill="#5BB6F0" class="ol" style="stroke-width:3"/>`],['emenda enterrada',sparkIcon()],['eletroduto rachado',`<path d="M-34,0 H34" stroke="${K.navy}" stroke-width="22" stroke-linecap="round"/><path d="M-5,-10 L5,0 L-3,10" stroke="#E0301E" stroke-width="5" fill="none"/>`],['interfone ou portão',alertIcon()]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'CHOVEU E O DR') + T(540,495,84,'DESARMOU?') +
+    T(540,640,100,'NÃO TIRE!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-80,30) scale(1.1)">${dr('cv')}</g><g transform="translate(110,-110) scale(.9)">${cloud()}</g>`)}</g>` + kikoCover() + coverBanner('DR NA CHUVA'),
+  titles: [[0,2,'DR desarma na chuva?','chuva'],[3,4,'Mas atenção!','atenção'],[5,5,'Proteção contra choque','choque'],[6,6,'Fica até o final!','final'],[7,8,'Como o DR percebe','percebe'],
+    [9,12,'A conta da umidade','umidade'],[13,18,'5 suspeitos','suspeitos'],[19,20,'Como achar','achar'],[21,21,'Regra de ouro','ouro'],[22,22,'Resumindo',''],[23,24,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 23,
+  point: [[3,3],[7,7],[9,9],[19,19],[21,21]], worry: [[5,5],[11,11]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('dA', box(480,460,null,`<g transform="translate(-60,40) scale(1.1)">${dr('da')}</g><g transform="translate(120,-120) scale(.9)">${cloud()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Tira esse DR,','ele é o problema!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(340,84,'solução?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('fuga', box(880,460,'ele está AVISANDO',`<g transform="translate(-260,0)">${cloud()}</g><g transform="translate(0,0) scale(.9)">${extOut(true)}</g><path d="M70,40 C150,60 170,100 230,110" stroke="#E0301E" stroke-width="8" fill="none" stroke-dasharray="14 10"/><g transform="translate(260,120)">${ground()}</g>${T(0,170,38,'corrente escapando pra terra',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('prot', box(440,460,'tirar o DR =',`<g transform="translate(0,-20) scale(1.1)">${dr('pr')}</g><path d="M-110,-150 L110,110" stroke="#E0301E" stroke-width="16" stroke-linecap="round"/>${T(0,170,34,'sem proteção',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','Como percebe',`<g transform="translate(0,45) scale(.5)">${dr('p0')}</g>`],['2','Conta da umidade',T(0,70,100,'Ω',{c:'r9',fill:K.blue})],['3','Onde procurar',`<g transform="translate(0,40) scale(.7)">${detective()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('cmp', box(880,460,'o DR compara',`<g transform="translate(-280,0) scale(.9)">${dr('cp')}</g><path d="M-170,-60 H300" stroke="${K.orange}" stroke-width="12"/><path d="M-170,60 H300" stroke="${K.blue}" stroke-width="12"/>${T(60,-80,36,'vai: 10,00 A',{c:'r9',fill:K.navy})}${T(60,40,36,'volta: 9,97 A',{c:'r9',fill:K.navy})}`+sub('fg',60,150,pill(420,72,'faltou? é FUGA',K.orange,'#fff',34))), {x:540,y:620, in:s(7), out:s(9), subs:[['fg',s(7,.6)]]});
+    el('mA', pill(540,80,'~30 mA → desarma rápido',K.navy,'#fff',36), {x:470,y:960, in:s(8), out:s(9)});
+    el('seca', box(880,250,null,`<g transform="translate(-340,0) scale(.6)">${extOut(false)}</g>${T(-240,-20,40,'seca: milhões de Ω',{a:'start'})}${T(-240,50,44,'fuga ≈ zero',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:520, in:s(9), out:s(13)});
+    el('molh', box(880,250,null,`<g transform="translate(-340,0) scale(.6)">${extOut(true)}</g>${T(-240,-20,40,'molhada: ~7.000 Ω',{a:'start'})}`+sub('ma',0,0,`${T(-240,50,44,'220 ÷ 7.000 = 31 mA',{a:'start',c:'r9',fill:'#E0301E'})}`)), {x:540,y:800, in:s(10), out:s(13), subs:[['ma',s(11)]]});
+    el('ok', pill(500,80,'passou de 30: DESARMA',K.orange,'#fff',36), {x:470,y:1000, in:s(12), out:s(13)});
+    el('sus', box(900,580,null,SU.map(([l,ic],i)=>sub('su'+i,0,-220+i*110,`<rect x="-420" y="-46" width="840" height="92" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-280,0) scale(.8)">${ic}</g>${T(-220,14,38,l,{a:'start'})}`)).join('')), {x:540,y:630, in:s(13,.3), out:s(19), subs:SU.map((g,i)=>['su'+i,s(14+i)])});
+    el('ach', box(880,460,'pra achar o culpado',`${[0,1,2,3,4].map(i=>`<g transform="translate(${-280+i*140},-30) scale(.7)">${breakerIcon('ab'+i)}</g>`).join('')}${T(0,120,40,'desliga TODOS, rearma o DR',{c:'r9',fill:K.navy})}${T(0,180,40,'religa UM POR UM',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(19), out:s(20)});
+    el('iso', box(860,420,null,`<g transform="translate(-240,0) scale(1.2)">${helmetIcon()}</g>${T(-90,-30,44,'eletricista faz o',{a:'start'})}${T(-90,40,48,'teste de ISOLAÇÃO',{a:'start',c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(20), out:s(21)});
+    el('rule', box(880,460,null,`${T(0,-100,50,'NUNCA tire o DR',{c:'r9',fill:'#E0301E'})}<g transform="translate(-200,40) scale(1.1)">${detective()}</g>${T(60,30,44,'ele é o',{a:'start'})}${T(60,100,56,'DETETIVE',{a:'start',c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(21), out:s(22)});
+    el('resumo', box(880,460,null,`<g transform="translate(-200,-40) scale(.9)">${cloud()}</g><g transform="translate(200,-40) scale(.8)">${dr('rs')}</g>${T(0,140,44,'é FUGA de corrente')}${T(0,200,40,'procura o ponto molhado',{c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(22), out:s(23)});
+  },
+  fx: (t) => {},
+});
