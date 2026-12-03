@@ -63,6 +63,10 @@
 | 59 | Torneira elétrica: consumo e cuidados | 1min39 | `videos/59-torneira-eletrica/video.mp4` |
 | 60 | Sensor de presença economiza mesmo? | 1min44 | `videos/60-sensor-presenca/video.mp4` |
 | 61 | Caixa do medidor esquentando: não é normal | 1min36 | `videos/61-padrao-entrada/video.mp4` |
+| 62 | Microinversor x inversor string: qual escolher? | 1min46 | `videos/62-microinversor/video.mp4` |
+| 63 | Aquecedor solar de água x placa fotovoltaica | 1min58 | `videos/63-aquecedor-solar/video.mp4` |
+| 64 | DR desarmando com chuva | 1min38 | `videos/64-dr-chuva/video.mp4` |
+| 65 | Forno elétrico embutido: qual circuito precisa | 1min36 | `videos/65-forno-embutido/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

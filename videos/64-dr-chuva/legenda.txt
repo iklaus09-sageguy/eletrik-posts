@@ -1,0 +1,4 @@
+DR desarmando quando chove não é defeito do DR: é corrente fugindo para a terra por algum ponto molhado.
+Com ~7.000 Ω de caminho úmido em 220 V, a fuga passa de 30 mA e ele desarma — exatamente o que deve fazer. Nunca retire o DR.
+Conteúdo informativo. Para localizar e corrigir a fuga, chame um eletricista qualificado.
+#disjuntorDR #dr #segurancaeletrica #eletricista #eletrikhub

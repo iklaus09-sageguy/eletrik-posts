@@ -1,0 +1,4 @@
+Microinversor ou inversor string? Quem decide é o telhado: sombra, número de águas e se você quer monitorar placa por placa.
+Sem sombra, o string gera praticamente o mesmo e costuma custar menos. Com sombra parcial, o micro perde só a placa afetada.
+Valores aproximados — peça um projeto com estudo de sombra e simulação.
+#energiasolar #microinversor #inversorsolar #fotovoltaica #eletrikhub
