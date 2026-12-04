@@ -1,0 +1,4 @@
+Lava-louças usa ~12 L por ciclo, contra ~90 L em 15 minutos de torneira aberta. A energia (≈1 kWh por ciclo) vai quase toda para aquecer a água.
+Com ~2.000 W, puxa ~15,7 A em 127 V: a NBR 5410 pede circuito próprio para aparelhos acima de 10 A, com terra e DR.
+Valores aproximados — confira os dados do seu modelo.
+#lavaloucas #economiadeenergia #instalacaoeletrica #nbr5410 #eletrikhub

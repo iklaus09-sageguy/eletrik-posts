@@ -1,0 +1,4 @@
+Plugue frouxo não se resolve abrindo os pinos com alicate: o problema está nos contatos da tomada, que perderam a pressão.
+Com 11,8 A, um contato frouxo (~0,2 Ω) dissipa cerca de 28 W num ponto minúsculo. Troque a tomada por uma certificada.
+Conteúdo informativo. Desligue o disjuntor antes de qualquer intervenção ou chame um eletricista qualificado.
+#tomada #maucontato #segurancaeletrica #nbr14136 #eletrikhub

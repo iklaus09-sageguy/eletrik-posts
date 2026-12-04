@@ -67,6 +67,10 @@
 | 63 | Aquecedor solar de água x placa fotovoltaica | 1min58 | `videos/63-aquecedor-solar/video.mp4` |
 | 64 | DR desarmando com chuva | 1min38 | `videos/64-dr-chuva/video.mp4` |
 | 65 | Forno elétrico embutido: qual circuito precisa | 1min36 | `videos/65-forno-embutido/video.mp4` |
+| 66 | Solar em apartamento e condomínio: dá pra ter? | 1min53 | `videos/66-solar-apartamento/video.mp4` |
+| 67 | Tomada frouxa: o perigo do mau contato | 1min34 | `videos/67-tomada-solta/video.mp4` |
+| 68 | Ventilador de teto: consumo e instalação | 1min31 | `videos/68-ventilador-teto/video.mp4` |
+| 69 | Lava-louças: consumo e instalação | 1min30 | `videos/69-lava-loucas/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
