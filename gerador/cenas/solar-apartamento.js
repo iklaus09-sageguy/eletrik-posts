@@ -1,0 +1,40 @@
+/* EletriK - Solar em apartamento */
+const sunI = () => `<circle r="50" fill="#FFC21A" class="ol"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${(Math.cos(a)*68).toFixed(0)},${(Math.sin(a)*68).toFixed(0)} L${(Math.cos(a)*90).toFixed(0)},${(Math.sin(a)*90).toFixed(0)}" stroke="#FFC21A" stroke-width="10" stroke-linecap="round"/>`}).join('')}`;
+const panel = () => `<rect x="-120" y="-80" width="240" height="160" rx="10" fill="#1F3FA8" class="ol"/>${[-60,0,60].map(x=>`<path d="M${x},-80 V80" stroke="#7FA2FF" stroke-width="4"/>`).join('')}<path d="M-120,0 H120" stroke="#7FA2FF" stroke-width="4"/>`;
+const predio = (pv=false) => `<rect x="-90" y="-130" width="180" height="260" fill="#E8ECF5" class="ol"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${-65+c*48}" y="${-105+r*58}" width="34" height="38" rx="4" fill="#9FC2FF" class="ol" style="stroke-width:3"/>`).join('')).join('')}${pv?[-55,0,55].map(x=>`<g transform="translate(${x},-148) scale(.2,.12)">${panel()}</g>`).join(''):''}`;
+const casa = () => `<path d="M-110,-10 L0,-100 L110,-10 Z" fill="#C0504D" class="ol"/><rect x="-90" y="-10" width="180" height="120" fill="#FBF8F1" class="ol"/><rect x="-25" y="40" width="50" height="70" fill="${K.blue}" class="ol" style="stroke-width:4"/><g transform="translate(-20,-62) rotate(-40) scale(.28,.2)">${panel()}</g>`;
+const usina = () => `${[-1,0,1].map(i=>[0,1].map(j=>`<g transform="translate(${i*95+j*30},${j*62-30}) scale(.34)">${panel()}</g>`).join('')).join('')}`;
+const contrato = () => `<rect x="-60" y="-80" width="120" height="160" rx="8" fill="#fff" class="ol"/>${[-45,-20,5,30].map(y=>`<path d="M-38,${y} H38" stroke="#9AA3BD" stroke-width="7" stroke-linecap="round"/>`).join('')}<path d="M-20,58 l12,12 l24,-26" stroke="#22A55A" stroke-width="8" fill="none"/>`;
+const arrow = (w=120) => `<path d="M${-w/2},0 H${w/2-20}" stroke="${K.orange}" stroke-width="10"/><path d="M${w/2-26},-16 L${w/2},0 L${w/2-26},16 Z" fill="${K.orange}"/>`;
+const CU=[['aprovação em assembleia',`<g transform="scale(.32)">${predio()}</g>`],['projeto + distribuidora',`<g transform="scale(.5)">${helmetIcon()}</g>`],['leia o contrato',`<g transform="scale(.36)">${contrato()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'SOLAR EM') + T(540,495,84,'APARTAMENTO?') +
+    T(540,640,100,'DÁ SIM!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-40,40) scale(1.1)">${predio(true)}</g><g transform="translate(140,-120) scale(.8)">${sunI()}</g>`)}</g>` + kikoCover() + coverBanner('ENERGIA SOLAR'),
+  titles: [[0,2,'Solar em apartamento?','apartamento'],[3,4,'Mas atenção!','atenção'],[5,5,'Até sem obra','obra'],[6,6,'Fica até o final!','final'],[7,10,'Os 3 caminhos','caminhos'],
+    [11,15,'A conta do prédio','prédio'],[16,19,'3 cuidados','cuidados'],[20,20,'Regra de ouro','ouro'],[21,21,'Resumindo',''],[22,23,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 22,
+  point: [[3,3],[7,7],[11,11],[16,16],[20,20]], worry: [[18,18]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('ap', box(480,460,null,`<g transform="translate(-40,40) scale(1.1)">${predio()}</g><g transform="translate(140,-120) scale(.8)">${sunI()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Solar só em casa,','com telhado próprio!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'lógico?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('outro', box(880,460,'gera num lugar, abate em outro',`<g transform="translate(-260,20) scale(.9)">${usina()}</g><g transform="translate(0,20)">${arrow(160)}</g><g transform="translate(260,30) scale(.9)">${predio()}</g>`), {x:540,y:620, in:s(4), out:s(5)});
+    el('so', box(440,440,'sem obra',`<g transform="translate(0,0) scale(1.2)">${contrato()}</g>${T(0,150,36,'até sem placa sua',{c:'r9',fill:K.blue})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','3 caminhos',T(0,70,100,'3',{c:'r9',fill:K.blue})],['2','Conta do prédio',`<g transform="translate(0,45) scale(.4)">${predio(true)}</g>`],['3','Cuidados',`<g transform="translate(0,40) scale(.6)">${alertIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('cred', box(880,460,'o segredo: créditos',`<g transform="translate(-280,0) scale(.6)">${panel()}</g><g transform="translate(-120,0)">${arrow(120)}</g>${T(30,14,44,'REDE',{c:'r9',fill:K.navy})}<g transform="translate(160,0)">${arrow(120)}</g>${T(310,14,40,'crédito',{c:'r9',fill:'#22A55A'})}${T(0,150,34,'abate outras contas (regras da distribuidora)',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(7), out:s(8)});
+    const cam=(n,t,ic,sub2)=>box(880,440,null,`<circle cx="-360" cy="-150" r="40" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-360,-136,44,n,{c:'r9',fill:'#fff'})}${T(-300,-136,48,t,{a:'start',c:'r9',fill:K.navy})}${ic}${sub2}`);
+    el('c1', cam('1','telhado do prédio',`<g transform="translate(-200,60) scale(.9)">${predio(true)}</g>`,`${T(-40,40,40,'dividido entre',{a:'start'})}${T(-40,100,40,'os apartamentos',{a:'start',c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(8), out:s(9)});
+    el('c2', cam('2','autoconsumo remoto',`<g transform="translate(-250,60) scale(.85)">${casa()}</g><g transform="translate(-40,60)">${arrow(140)}</g><g transform="translate(180,60) scale(.75)">${predio()}</g>`,`${T(0,190,32,'outro imóvel seu, mesma distribuidora',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(9), out:s(10)});
+    el('c3', cam('3','assinatura solar',`<g transform="translate(-220,60) scale(.9)">${usina()}</g>`,`${T(-20,30,40,'desconto na conta',{a:'start'})}${T(-20,100,44,'sem obra',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(10), out:s(11)});
+    el('pr', box(860,440,null,`<g transform="translate(-250,20) scale(1.1)">${predio(true)}</g>${T(-80,-40,46,'20 apartamentos',{a:'start'})}${T(-80,40,46,'30 × 550 W',{a:'start',c:'r9',fill:K.blue})}`+sub('kw',0,0,`${T(-80,120,44,'~16,5 kW → ~2.000 kWh/mês',{a:'start',c:'r9',fill:K.orange})}`)), {x:540,y:620, in:s(11), out:s(13), subs:[['kw',s(12)]]});
+    el('div', box(860,440,null,`${T(0,-110,48,'2.000 ÷ 20 aptos')}${T(0,-20,76,'~100 kWh cada',{c:'r9',fill:K.blue})}${T(0,70,64,'≈ R$ 90/mês',{c:'r9',fill:'#22A55A'})}`+sub('me',0,160,pill(520,76,'apto de 200 kWh: METADE',K.orange,'#fff',34))), {x:540,y:620, in:s(13), out:s(15), subs:[['me',s(14)]]});
+    el('ass', box(860,420,'assinatura',`<g transform="translate(-270,0) scale(1.1)">${contrato()}</g>${T(-140,-40,44,'conta de R$ 200',{a:'start'})}${T(-140,20,44,'15% de desconto',{a:'start'})}${T(-140,100,60,'≈ R$ 30/mês',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(15), out:s(16)});
+    el('cui', box(900,500,null,CU.map(([l,ic],i)=>sub('cu'+i,0,-140+i*130,`<rect x="-420" y="-52" width="840" height="104" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-270,0)">${ic}</g>${T(-200,14,38,l,{a:'start'})}`)).join('')), {x:540,y:620, in:s(16,.3), out:s(20), subs:CU.map((q,i)=>['cu'+i,s(17+i)])});
+    el('nao', pill(520,76,'placa na tomada: NÃO',K.orange,'#fff',36), {x:470,y:960, in:s(18,.6), out:s(19)});
+    el('rule', box(880,440,null,`${T(0,-80,46,'morar em apartamento')}${T(0,10,70,'NÃO IMPEDE',{c:'r9',fill:K.blue})}`+sub('rr',0,120,pill(560,80,'valores aproximados: simule',K.orange,'#fff',34))), {x:540,y:620, in:s(20), out:s(21), subs:[['rr',s(20,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-280,-30) scale(.7)">${predio(true)}</g><g transform="translate(0,-30) scale(.7)">${casa()}</g><g transform="translate(280,-30) scale(.9)">${contrato()}</g>${T(-280,130,36,'prédio',{c:'r9',fill:K.blue})}${T(0,130,36,'outro imóvel',{c:'r9',fill:K.blue})}${T(280,130,36,'assinatura',{c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(21), out:s(22)});
+  },
+  fx: (t) => {},
+});
