@@ -71,6 +71,10 @@
 | 67 | Tomada frouxa: o perigo do mau contato | 1min34 | `videos/67-tomada-solta/video.mp4` |
 | 68 | Ventilador de teto: consumo e instalação | 1min31 | `videos/68-ventilador-teto/video.mp4` |
 | 69 | Lava-louças: consumo e instalação | 1min30 | `videos/69-lava-loucas/video.mp4` |
+| 70 | Lei 14.300: existe taxa do sol? | 1min57 | `videos/70-lei-14300/video.mp4` |
+| 71 | Tomada USB na parede: vale a pena? | 1min35 | `videos/71-tomada-usb/video.mp4` |
+| 72 | Churrasqueira elétrica: quanto gasta e como ligar | 1min31 | `videos/72-churrasqueira/video.mp4` |
+| 73 | Secadora de roupas: quanto gasta | 1min34 | `videos/73-secadora/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

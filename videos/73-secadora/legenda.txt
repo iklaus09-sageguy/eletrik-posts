@@ -1,0 +1,4 @@
+Secadora de resistência gasta ~3,5 kWh por ciclo (~R$ 38/mês com 12 ciclos). A de bomba de calor, ~1,5 kWh — menos da metade.
+Centrifugue bem, limpe o filtro a cada uso e use o sensor de umidade. Com ~19,7 A em 127 V, pede circuito próprio e terra.
+Valores aproximados — confira os dados do seu modelo.
+#secadoraderoupas #economiadeenergia #instalacaoeletrica #eletrodomesticos #eletrikhub
