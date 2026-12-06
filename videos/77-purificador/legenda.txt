@@ -1,0 +1,3 @@
+O filtro do purificador não gasta energia; o que gasta é a refrigeração, ligada 24 h. Compressor: ~15 kWh/mês. Placa eletrônica: ~30 kWh/mês. Bebedouro com água quente ligada: pode passar de 40 kWh.
+Desligue o quente que não usa, mantenha a grade ventilada e use tomada com terra. Valores aproximados.
+#purificadordeagua #bebedouro #economiadeenergia #inmetro #eletrikhub

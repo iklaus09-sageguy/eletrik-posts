@@ -75,6 +75,10 @@
 | 71 | Tomada USB na parede: vale a pena? | 1min35 | `videos/71-tomada-usb/video.mp4` |
 | 72 | Churrasqueira elétrica: quanto gasta e como ligar | 1min31 | `videos/72-churrasqueira/video.mp4` |
 | 73 | Secadora de roupas: quanto gasta | 1min34 | `videos/73-secadora/video.mp4` |
+| 74 | Manutenção do sistema solar: o que fazer e quando | 1min35 | `videos/74-manutencao-solar/video.mp4` |
+| 75 | Luz de emergência: como escolher | 1min25 | `videos/75-luz-emergencia/video.mp4` |
+| 76 | Freezer horizontal x vertical: qual gasta menos? | 1min33 | `videos/76-freezer/video.mp4` |
+| 77 | Purificador e bebedouro: quanto gastam | 1min20 | `videos/77-purificador/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

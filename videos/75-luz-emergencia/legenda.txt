@@ -1,0 +1,4 @@
+Na luz de emergência, número de LED não diz quanto ela ilumina: olhe os lúmens e a autonomia em horas.
+Bateria de 3,7 V × 2 Ah guarda ~7,4 Wh: com LEDs de 2 W, cerca de 3 horas acesa. Teste uma vez por mês desligando o disjuntor.
+Em prédios e comércios, siga o projeto e as exigências do Corpo de Bombeiros.
+#luzdeemergencia #iluminacao #segurancaeletrica #inmetro #eletrikhub
