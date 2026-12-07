@@ -79,6 +79,10 @@
 | 75 | Luz de emergência: como escolher | 1min25 | `videos/75-luz-emergencia/video.mp4` |
 | 76 | Freezer horizontal x vertical: qual gasta menos? | 1min33 | `videos/76-freezer/video.mp4` |
 | 77 | Purificador e bebedouro: quanto gastam | 1min20 | `videos/77-purificador/video.mp4` |
+| 78 | Placa solar e granizo: aguenta? | 1min40 | `videos/78-solar-granizo/video.mp4` |
+| 79 | Disjuntor esquentando no quadro | 1min30 | `videos/79-disjuntor-quente/video.mp4` |
+| 80 | Nobreak: quando vale a pena | 1min27 | `videos/80-nobreak/video.mp4` |
+| 81 | Cafeteira e chaleira elétrica: quanto gastam | 1min28 | `videos/81-cafeteira/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

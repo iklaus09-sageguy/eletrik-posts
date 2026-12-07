@@ -1,0 +1,3 @@
+Nobreak comum não segura a casa: com bateria de 12 V 7 Ah (~50 Wh úteis), mantém modem e roteador por mais de 3 h, mas um PC de 300 W por ~10 min — tempo de salvar e desligar.
+Olhe a potência em watts, saída senoidal pura para PCs modernos e troque a bateria a cada 2–3 anos. Valores aproximados.
+#nobreak #homeoffice #informatica #energia #eletrikhub
