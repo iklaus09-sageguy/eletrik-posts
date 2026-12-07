@@ -1,0 +1,33 @@
+/* EletriK - Nobreak */
+const nb = () => `<rect x="-80" y="-120" width="160" height="240" rx="16" fill="#2B2F3A" class="ol"/><circle cx="0" cy="-70" r="18" fill="#22A55A" class="ol" style="stroke-width:3"/>${[-30,0,30].map(y=>`<rect x="-50" y="${y}" width="100" height="18" rx="4" fill="#3A4152"/>`).join('')}${T(0,95,22,'NOBREAK',{c:'r9',fill:'#fff'})}`;
+const bat = () => `<rect x="-80" y="-50" width="160" height="100" rx="10" fill="#3A4152" class="ol"/><rect x="-60" y="-66" width="24" height="16" fill="#E0301E" class="ol" style="stroke-width:3"/><rect x="36" y="-66" width="24" height="16" fill="${K.navy}" class="ol" style="stroke-width:3"/>${T(0,14,30,'12 V 7 Ah',{c:'r9',fill:'#FFD84D'})}`;
+const modem = () => `<rect x="-80" y="-30" width="160" height="60" rx="14" fill="#fff" class="ol"/>${[-40,-15,10].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#22A55A"/>`).join('')}<path d="M-50,-30 V-80 M50,-30 V-80" stroke="${K.navy}" stroke-width="8" stroke-linecap="round"/>`;
+const pc = () => `<rect x="-60" y="-100" width="120" height="200" rx="12" fill="#3A4152" class="ol"/><circle cx="0" cy="-60" r="20" fill="#1E2433"/><rect x="-40" y="0" width="80" height="10" fill="#7FA2FF"/>`;
+const printer = () => `<rect x="-90" y="-40" width="180" height="90" rx="12" fill="#E8ECF5" class="ol"/><rect x="-60" y="-80" width="120" height="40" fill="#fff" class="ol" style="stroke-width:4"/>`;
+const sine = (pure=true) => pure?`<path d="M-80,0 C-60,-50 -40,-50 -20,0 S20,50 40,0 S60,-50 80,0" stroke="#22A55A" stroke-width="8" fill="none"/>`:`<path d="M-80,0 V-40 H-40 V0 V40 H0 V0 V-40 H40 V0 V40 H80" stroke="#E0301E" stroke-width="8" fill="none"/>`;
+const IT=[['potência em WATTS (600 VA ≈ 300 W)',T(0,12,32,'W',{c:'r9',fill:K.blue})],['PC moderno: senoidal pura',`<g transform="scale(.4)">${sine()}</g>`],['bateria dura ~2 a 3 anos',`<g transform="scale(.3)">${bat()}</g>`],['tomada com fio TERRA',`<path d="M0,-26 V0 M-26,0 H26 M-16,10 H16 M-6,20 H6" stroke="${K.navy}" stroke-width="6" stroke-linecap="round"/>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'NOBREAK') + T(540,495,84,'VALE A PENA?') +
+    T(540,640,100,'DEPENDE!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-80,20) scale(1.1)">${nb()}</g><g transform="translate(120,40) scale(.9)">${modem()}</g><g transform="translate(150,-130) scale(.7)">${bigQ()}</g>`)}</g>` + kikoCover() + coverBanner('NOBREAK'),
+  titles: [[0,2,'Nobreak vale a pena?','vale'],[3,4,'Mas atenção!','atenção'],[5,5,'Feito pra dar tempo','tempo'],[6,6,'Fica até o final!','final'],[7,7,'O que tem dentro','dentro'],
+    [8,11,'A conta da autonomia','autonomia'],[12,16,'O que olhar','olhar'],[17,17,'Nunca ligar!','Nunca'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-80,20) scale(1.1)">${nb()}</g><g transform="translate(120,40) scale(.9)">${modem()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Segura a casa','inteira!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'ótimo?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('bp', box(880,460,'bateria pequena',`${sub('b0',-210,0,`<g transform="translate(0,-40) scale(1.1)">${modem()}</g>${T(0,80,56,'HORAS',{c:'r9',fill:'#22A55A'})}`)}${sub('b1',210,0,`<g transform="translate(0,-40) scale(.6)">${pc()}</g>${T(0,80,56,'MINUTOS',{c:'r9',fill:'#E0301E'})}`)}`), {x:540,y:620, in:s(4), out:s(5), subs:[['b0',s(4,.35)],['b1',s(4,.6)]]});
+    el('tp', box(440,440,'feito pra dar tempo',`<g transform="translate(0,0) scale(.7)">${pc()}</g>${T(0,150,34,'salvar e desligar',{c:'r9',fill:K.blue})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','Autonomia',T(0,70,90,'Wh',{c:'r9',fill:K.blue})],['2','O que olhar',`<g transform="translate(0,45) scale(.5)">${sine()}</g>`],['3','Nunca ligar',`<g transform="translate(0,40) scale(.6)">${alertIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('dn', box(880,460,'por dentro',`<g transform="translate(-270,0) scale(.9)">${bat()}</g><path d="M-170,0 H-90" stroke="${K.orange}" stroke-width="10"/>${T(0,14,36,'INVERSOR',{c:'r9',fill:K.navy})}<path d="M90,0 H170" stroke="${K.orange}" stroke-width="10"/>${T(290,14,36,'127/220 V',{c:'r9',fill:K.blue})}${T(-270,110,32,'12 V',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,480,null,`<g transform="translate(-280,-120) scale(.9)">${bat()}</g>${T(-150,-105,44,'12 V × 7 Ah = 84 Wh',{a:'start'})}`+sub('ut',0,0,`${T(0,-10,48,'com as perdas: ~50 Wh úteis',{c:'r9',fill:K.blue})}`)+sub('md',0,0,`${T(0,80,44,'modem + roteador 15 W → > 3 h',{c:'r9',fill:'#22A55A'})}`)+sub('pcm',0,0,`${T(0,160,44,'computador 300 W → ~10 min',{c:'r9',fill:'#E0301E'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['ut',s(9)],['md',s(10)],['pcm',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-210,14,34,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('nc', box(880,460,'NUNCA ligar no nobreak',`<g transform="translate(-230,-20) scale(1.1)">${printer()}</g>${T(-230,90,32,'impressora laser',{c:'r9',fill:K.navy})}<g transform="translate(150,-20) scale(1.2)">${thermoIcon()}</g>${T(150,90,32,'nada que esquenta',{c:'r9',fill:K.navy})}<path d="M-400,-150 L400,150" stroke="#E0301E" stroke-width="10" opacity=".5"/>`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'nobreak é pra')}${T(0,10,56,'INTERNET, PC E CÂMERAS',{c:'r9',fill:K.blue})}`+sub('rr',0,120,pill(500,80,'casa toda: outro assunto',K.orange,'#fff',34))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-220,0) scale(1)">${nb()}</g>${T(20,-30,48,'dá TEMPO,',{a:'start',c:'r9',fill:'#22A55A'})}${T(20,50,40,'não a casa toda',{a:'start',c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
