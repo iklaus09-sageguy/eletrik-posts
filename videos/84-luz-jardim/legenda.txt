@@ -1,0 +1,4 @@
+Luz de jardim: 12 V ou 127 V? Onde pisa e molha, 12 V é mais seguro. Mas pede fio mais grosso: 50 W em 12 V são ~4 A, e 20 m de fio de 1,5 mm² perdem ~2 V (17%).
+Em 127 V: DR de 30 mA obrigatório, luminária IP65+ (IP67 enterrada), eletroduto e emendas em caixa vedada.
+Conteúdo informativo — consulte um eletricista para o seu projeto.
+#iluminacao #jardim #nbr5410 #instalacaoeletrica #eletrikhub

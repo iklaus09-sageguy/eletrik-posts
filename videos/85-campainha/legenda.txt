@@ -1,0 +1,4 @@
+Campainha dando choque não é estática: muita campainha antiga tem 127 V no botão do muro, tomando chuva. Com a mão molhada (~1.000 Ω), 127 V dão ~127 mA — perigo acima de 30 mA.
+Solução: campainha sem fio ou de 12 V, botão protegido, circuito com DR e fio do interfone separado da energia.
+Conteúdo informativo — levou choque, desligue o disjuntor e chame um eletricista.
+#campainha #interfone #choqueeletrico #segurancaeletrica #eletrikhub

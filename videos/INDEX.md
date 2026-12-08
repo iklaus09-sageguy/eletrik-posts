@@ -83,6 +83,10 @@
 | 79 | Disjuntor esquentando no quadro | 1min30 | `videos/79-disjuntor-quente/video.mp4` |
 | 80 | Nobreak: quando vale a pena | 1min27 | `videos/80-nobreak/video.mp4` |
 | 81 | Cafeteira e chaleira elétrica: quanto gastam | 1min28 | `videos/81-cafeteira/video.mp4` |
+| 82 | Bateria de lítio para solar: quanto dura? | 1min33 | `videos/82-bateria-litio/video.mp4` |
+| 83 | Gerador a gasolina em casa: cuidados | 1min24 | `videos/83-gerador-gasolina/video.mp4` |
+| 84 | Luz de jardim: 12 V ou 127 V? | 1min32 | `videos/84-luz-jardim/video.mp4` |
+| 85 | Campainha dando choque? É defeito | 1min21 | `videos/85-campainha/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
