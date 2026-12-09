@@ -1,0 +1,33 @@
+/* EletriK - Placa solar suja */
+const pv = (dirt=0) => `<g transform="skewX(-12)"><rect x="-120" y="-75" width="240" height="150" rx="8" fill="${K.blue}" class="ol"/>${[-60,0,60].map(x=>`<path d="M${x},-75 V75" stroke="#7FA2FF" stroke-width="3"/>`).join('')}<path d="M-120,0 H120" stroke="#7FA2FF" stroke-width="3"/>${dirt?`<rect x="-120" y="-75" width="240" height="150" rx="8" fill="#9C7A4E" opacity="${.25*dirt}"/><ellipse cx="-70" cy="-30" rx="22" ry="14" fill="#F4F1E6" class="ol" style="stroke-width:3"/><path d="M40,30 q20,-15 40,5 q-10,20 -40,10z" fill="#3E8E3E" class="ol" style="stroke-width:3"/>`:''}</g>`;
+const sunP = () => `<circle r="40" fill="#FFC21A" class="ol"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0,-55 V-75" stroke="#FFC21A" stroke-width="8" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}`;
+const rainP = () => [-60,-20,20,60].map((x,i)=>`<path d="M${x},${-30+i%2*20} l-12,26" stroke="#4DA8FF" stroke-width="6" stroke-linecap="round"/>`).join('');
+const cells = (bad=false) => `${[0,1,2,3,4,5].map(i=>`<rect x="${-180+i*60}" y="-30" width="54" height="60" rx="4" fill="${bad?(i==1?'#9C7A4E':'#7C8496'):K.blue}" class="ol" style="stroke-width:3"/>`).join('')}`;
+const phn = () => `<rect x="-55" y="-100" width="110" height="200" rx="18" fill="${K.navy}" class="ol"/><rect x="-42" y="-80" width="84" height="150" rx="6" fill="#fff"/><path d="M-30,40 L-10,10 L10,25 L30,-30" stroke="#22A55A" stroke-width="6" fill="none"/><path d="M10,25 L30,50" stroke="#E0301E" stroke-width="6"/>`;
+const brush = () => `<rect x="-8" y="-90" width="16" height="110" rx="6" fill="#8A6A4A" class="ol" style="stroke-width:3"/><rect x="-50" y="20" width="100" height="30" rx="8" fill="${K.orange}" class="ol" style="stroke-width:3"/>`;
+const IT=[['manhã cedo ou fim de TARDE',`<g transform="scale(.35)">${sunP()}</g>`],['água e escova MACIA, nada abrasivo',`<g transform="scale(.4)">${brush()}</g>`],['sem ALTA PRESSÃO e sem PISAR',`<g transform="scale(.5)">${alertIcon()}</g>`],['telhado alto: PROFISSIONAL',`<g transform="scale(.45)">${helmetIcon()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'PLACA SUJA') + T(540,495,84,'QUANTO PERDE?') +
+    T(540,640,100,'ATÉ 20%',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-10,40) scale(1.3)">${pv(1)}</g><g transform="translate(150,-140) scale(.7)">${sunP()}</g>`)}</g>` + kikoCover() + coverBanner('PLACA SUJA'),
+  titles: [[0,2,'Placa suja perde quanto?','perde'],[3,4,'Mas atenção!','atenção'],[5,5,'Uma célula, a fileira toda','fileira'],[6,6,'Fica até o final!','final'],[7,7,'Sujeira = sombra','sombra'],
+    [8,11,'A conta','conta'],[12,16,'4 cuidados','cuidados'],[17,17,'Com que frequência?','frequência'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-10,40) scale(1.3)">${pv(1)}</g><g transform="translate(150,-140) scale(.7)">${sunP()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('A chuva','limpa sozinha!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('ch', box(880,460,'o que a chuva não tira',`<g transform="translate(-240,-90)">${rainP()}</g><g transform="translate(-240,40)">${pv(0)}</g>${T(-240,170,32,'poeira solta: sai',{c:'r9',fill:'#22A55A'})}<g transform="translate(200,40)">${pv(1)}</g>${T(200,170,32,'crosta e cocô: ficam',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('fl', box(880,440,'uma célula coberta',`<g transform="translate(0,-30) scale(1.9)">${cells(true)}</g>${T(0,100,44,'derruba a FILEIRA',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(5,.05), out:s(6)});
+    [['1','Quanto custa',T(0,70,64,'R$',{c:'r9',fill:K.blue})],['2','Como limpar',`<g transform="translate(0,45) scale(.55)">${brush()}</g>`],['3','Quando chamar',`<g transform="translate(0,40) scale(.6)">${helmetIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('sb', box(880,460,'sujeira = sombra',`<g transform="translate(-280,-40) scale(.9)">${sunP()}</g><path d="M-220,0 L-60,60" stroke="#FFC21A" stroke-width="10" stroke-dasharray="18 12"/><g transform="translate(160,40) scale(1.2)">${pv(1)}</g>${T(0,190,34,'menos luz nas células = menos energia',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,44,'sistema 4 kWp ≈ 500 kWh/mês')}`+sub('l1',0,0,`${T(0,-95,40,'leve −5% = 25 kWh ≈ R$ 20/mês',{c:'r9',fill:K.orange})}`)+sub('l2',0,0,`${T(0,-15,40,'pesada −20% = 100 kWh ≈ R$ 90/mês',{c:'r9',fill:'#E0301E'})}`)+sub('l3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,130,50,'pesada: > R$ 1.000/ano',{c:'r9',fill:'#E0301E'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['l1',s(9)],['l2',s(10)],['l3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,32,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('fq', box(880,460,'com que frequência?',`<g transform="translate(-230,-20)">${rainP()}</g>${T(-230,90,40,'chove bem:',{c:'r9',fill:K.navy})}${T(-230,150,44,'1 a 2× por ano',{c:'r9',fill:'#22A55A'})}${T(200,90,40,'muita poeira:',{c:'r9',fill:K.navy})}${T(200,150,44,'mais vezes',{c:'r9',fill:K.orange})}<g transform="translate(200,-50) scale(.7)">${pv(1)}</g>`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`<g transform="translate(-300,0) scale(.9)">${phn()}</g>${T(60,-60,44,'olhe o APP',{c:'r9',fill:K.blue})}${T(60,10,34,'geração caiu sem motivo?',{c:'r9',fill:K.navy})}`+sub('rr',60,110,pill(380,80,'olhe a placa',K.orange,'#fff',36))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-230,10)">${pv(0)}</g>${T(-60,-30,44,'chuva ajuda,',{a:'start',c:'r9',fill:K.navy})}${T(-60,50,44,'limpa = DINHEIRO',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});

@@ -1,0 +1,31 @@
+/* EletriK - Lâmpada LED esquentando */
+const ledL = (hot=false) => `<path d="M-60,-20 A70,70 0 1 1 60,-20 L40,30 H-40 Z" fill="#FFF6D6" class="ol"/><rect x="-42" y="30" width="84" height="50" rx="8" fill="${hot?'#FF8A3D':'#E8ECF5'}" class="ol"/>${[40,52,64].map(y=>`<path d="M-42,${y} H42" stroke="${hot?'#E0301E':'#C9CED9'}" stroke-width="3"/>`).join('')}<rect x="-28" y="80" width="56" height="30" rx="6" fill="#9AA3B5" class="ol" style="stroke-width:4"/>`;
+const incL = () => `<circle cx="0" cy="-50" r="70" fill="#FFE27A" class="ol"/><path d="M-15,-40 q15,-40 30,0" stroke="#E0301E" stroke-width="5" fill="none"/><rect x="-28" y="15" width="56" height="50" rx="6" fill="#9AA3B5" class="ol" style="stroke-width:4"/>`;
+const drv = () => `<rect x="-70" y="-40" width="140" height="80" rx="8" fill="#22A55A" class="ol"/>${[-40,-10,20].map(x=>`<rect x="${x}" y="-20" width="20" height="24" fill="#1E2433"/>`).join('')}<circle cx="45" cy="10" r="12" fill="#FFD84D"/>`;
+const lumF = () => `<rect x="-90" y="-30" width="180" height="40" rx="8" fill="#E8ECF5" class="ol"/><path d="M-80,10 A80,80 0 0 0 80,10 Z" fill="#FFF6D6" opacity=".8" class="ol"/>`;
+const IT=[['luminária FECHADA: LED indicada',`<g transform="scale(.4)">${lumF()}</g>`],['respeite a POTÊNCIA da luminária',T(0,12,30,'W',{c:'r9',fill:K.blue})],['soquete FIRME',`<g transform="scale(.3)">${ledL()}</g>`],['selo INMETRO',`<circle r="26" fill="#fff" class="ol" style="stroke-width:4"/>${T(0,8,18,'✓',{c:'r9',fill:'#22A55A'})}`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'LED QUENTE') + T(540,495,84,'É NORMAL?') +
+    T(540,640,100,'DEPENDE!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-60,0) scale(1.3)">${ledL(true)}</g><g transform="translate(130,-40) scale(1.1)">${thermoIcon()}</g>`)}</g>` + kikoCover() + coverBanner('LED QUENTE'),
+  titles: [[0,2,'LED esquentando: normal?','normal'],[3,4,'Mas atenção!','atenção'],[5,5,'O circuito na base','base'],[6,6,'Fica até o final!','final'],[7,7,'O dissipador','dissipador'],
+    [8,11,'A conta do calor','calor'],[12,16,'4 dicas','dicas'],[17,17,'Hora de trocar','trocar'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-60,0) scale(1.3)">${ledL()}</g><g transform="translate(130,-40) scale(1.1)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('LED não','esquenta nada!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('cm', box(880,460,'esquenta sim',`${sub('l0',-210,0,`<g transform="translate(0,-40) scale(.9)">${incL()}</g>${T(0,90,34,'antiga: quente toda',{c:'r9',fill:'#E0301E'})}`)}${sub('l1',210,0,`<g transform="translate(0,-60) scale(.9)">${ledL(true)}</g>${T(0,90,34,'LED: quente na BASE',{c:'r9',fill:K.orange})}`)}`), {x:540,y:620, in:s(4), out:s(5), subs:[['l0',s(4,.2)],['l1',s(4,.55)]]});
+    el('cb', box(440,440,'na base',`<g transform="translate(0,-20) scale(1.1)">${drv()}</g>${T(0,100,34,'o circuito',{c:'r9',fill:K.navy})}${T(0,150,30,'não gosta de calor',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','A conta',T(0,70,64,'W',{c:'r9',fill:K.blue})],['2','Vida útil',`<g transform="translate(0,40) scale(.6)">${thermoIcon()}</g>`],['3','Quando trocar',`<g transform="translate(0,40) scale(.6)">${alertIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('ds', box(880,460,'o dissipador',`<g transform="translate(-220,10) scale(1.1)">${ledL(true)}</g><g transform="translate(-140,70)">${[0,1,2].map(i=>`<path d="M${i*30},0 q15,-20 0,-40 q-15,-20 0,-40" stroke="#FF8A3D" stroke-width="6" fill="none" transform="translate(30,-20)"/>`).join('')}</g>${T(170,-20,40,'espalha o calor',{c:'r9',fill:K.navy})}${T(170,40,40,'pro ar',{c:'r9',fill:K.blue})}${T(170,120,32,'base quente = trabalhando',{c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,44,'LED 9 W ≈ incandescente 60 W')}`+sub('c1',0,0,`${T(0,-95,40,'incandescente: ~95% calor = 57 W',{c:'r9',fill:'#E0301E'})}`)+sub('c2',0,0,`${T(0,-15,40,'LED: ~6 W de calor → 10× menos',{c:'r9',fill:'#22A55A'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,110,40,'base pequena: pode passar de 60 °C',{c:'r9',fill:K.orange})}${T(0,170,40,'NORMAL',{c:'r9',fill:K.blue})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,32,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('tr', box(880,460,'hora de trocar',`<g transform="translate(-300,0) scale(.95)">${ledL(true)}</g>${T(110,-80,36,'piscando ou escurecendo',{c:'r9',fill:K.navy})}${T(110,-20,36,'cheiro de queimado',{c:'r9',fill:K.navy})}${T(110,40,36,'base amarelada/derretida',{c:'r9',fill:K.navy})}${T(110,130,56,'TROCA',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'quente na base:')}${T(0,10,60,'NORMAL',{c:'r9',fill:K.blue})}`+sub('rr',0,120,pill(540,80,'cheiro ou derretendo: troca',K.orange,'#fff',32))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-250,0)">${ledL()}</g>${T(-130,-30,44,'esquenta 10× MENOS',{a:'start',c:'r9',fill:'#22A55A'})}${T(-130,50,40,'calor encurta a vida',{a:'start',c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
