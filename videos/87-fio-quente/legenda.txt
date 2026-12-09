@@ -1,0 +1,4 @@
+Fio do tamanho certo quase não esquenta. Parede ou tomada quente é sinal de sobrecarga ou mau contato.
+A conta: P = I² × R. Em 20 m de fio de 2,5 mm², 12 A geram ~20 W de calor; com 24 A, ~85 W — a corrente dobra e o calor quadruplica. Nunca aumente o disjuntor: ele protege o fio.
+Conteúdo informativo — viu um sinal, desligue o circuito e chame um eletricista.
+#instalacaoeletrica #segurancaeletrica #nbr5410 #eletricista #eletrikhub

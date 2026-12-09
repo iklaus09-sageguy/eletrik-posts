@@ -1,0 +1,4 @@
+Portão eletrônico gasta pouco: ~400 W por 15 s a cada abertura dá ~0,5 kWh/mês. A central em espera (~4 W o dia todo) gasta mais: ~3 kWh/mês. Total ≈ R$ 3/mês.
+O que importa é segurança: fotocélula testada, força ajustada, capacitor com o mesmo µF e tensão, aterramento e DR.
+Conteúdo informativo — nunca passe com o portão em movimento.
+#portaoeletronico #consumodeenergia #segurancaeletrica #eletricista #eletrikhub

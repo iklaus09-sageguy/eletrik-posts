@@ -87,6 +87,10 @@
 | 83 | Gerador a gasolina em casa: cuidados | 1min24 | `videos/83-gerador-gasolina/video.mp4` |
 | 84 | Luz de jardim: 12 V ou 127 V? | 1min32 | `videos/84-luz-jardim/video.mp4` |
 | 85 | Campainha dando choque? É defeito | 1min21 | `videos/85-campainha/video.mp4` |
+| 86 | Placa solar suja: quanto perde? | 1min22 | `videos/86-placa-suja/video.mp4` |
+| 87 | Fio esquentando na parede: sinais | 1min16 | `videos/87-fio-quente/video.mp4` |
+| 88 | Portão eletrônico gasta muito? | 1min22 | `videos/88-portao/video.mp4` |
+| 89 | LED esquentando: é normal? | 1min23 | `videos/89-led-quente/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
