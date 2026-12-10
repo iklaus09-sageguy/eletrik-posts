@@ -1,0 +1,4 @@
+Ar-condicionado não divide circuito: um 12.000 BTU em 127 V puxa ~10 A. Com um ferro de passar na mesma linha (~9 A), são ~19 A num fio de 1,5 mm² que aguenta ~17 A.
+Circuito exclusivo saindo do quadro, fio e disjuntor conforme o manual, fio terra e, se possível, 220 V. Nada de extensão ou benjamim.
+Conteúdo informativo — instalação feita por profissional habilitado.
+#arcondicionado #instalacaoeletrica #nbr5410 #eletricista #eletrikhub

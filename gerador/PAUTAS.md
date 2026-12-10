@@ -13,7 +13,6 @@ Disjuntor caindo · Tomada derretendo · DR desarmando · Chuveiro queimando res
 ## Energia solar (1 por dia, obrigatório)
 - Solar e telhado: o peso das placas e a estrutura
 - Placa solar em telhado fibrocimento ou cerâmica: cuidados
-- Quanto custa um sistema solar e em quanto tempo se paga
 - Solar para comércio: padaria, mercado e oficina
 - String box e proteções do sistema solar
 - Otimizador de potência: quando usar

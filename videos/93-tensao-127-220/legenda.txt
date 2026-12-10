@@ -1,0 +1,4 @@
+220 V não gasta mais que 127 V: a conta cobra kWh, e o mesmo aparelho pelo mesmo tempo gasta a mesma energia. O que muda é a corrente — chuveiro de 5.500 W: ~43 A em 127 V, 25 A em 220 V.
+Cuidado ao ligar: aparelho de 127 V em 220 V recebe ~3× a potência e queima. Confira a etiqueta e a chave seletora.
+Conteúdo informativo — choque em qualquer tensão é perigoso.
+#127v #220v #instalacaoeletrica #contadeluz #eletrikhub

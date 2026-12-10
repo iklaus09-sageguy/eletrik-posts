@@ -91,6 +91,10 @@
 | 87 | Fio esquentando na parede: sinais | 1min16 | `videos/87-fio-quente/video.mp4` |
 | 88 | Portão eletrônico gasta muito? | 1min22 | `videos/88-portao/video.mp4` |
 | 89 | LED esquentando: é normal? | 1min23 | `videos/89-led-quente/video.mp4` |
+| 90 | Inversor solar desligando no calor | 1min24 | `videos/90-inversor-calor/video.mp4` |
+| 91 | Ar-condicionado: circuito só dele | 1min24 | `videos/91-ar-circuito/video.mp4` |
+| 92 | Hidromassagem: instalação segura | 1min29 | `videos/92-hidromassagem/video.mp4` |
+| 93 | 127 V ou 220 V: qual gasta mais? | 1min29 | `videos/93-tensao-127-220/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
