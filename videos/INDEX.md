@@ -95,6 +95,10 @@
 | 91 | Ar-condicionado: circuito só dele | 1min24 | `videos/91-ar-circuito/video.mp4` |
 | 92 | Hidromassagem: instalação segura | 1min29 | `videos/92-hidromassagem/video.mp4` |
 | 93 | 127 V ou 220 V: qual gasta mais? | 1min29 | `videos/93-tensao-127-220/video.mp4` |
+| 94 | String box: pra que serve? | 1min33 | `videos/94-string-box/video.mp4` |
+| 95 | Cerca elétrica: assusta ou mata? | 1min34 | `videos/95-cerca-eletrica/video.mp4` |
+| 96 | Patinete e bike elétrica: cuidado ao carregar | 1min30 | `videos/96-patinete-bateria/video.mp4` |
+| 97 | Interruptor inteligente: é só trocar? | 1min34 | `videos/97-interruptor-wifi/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

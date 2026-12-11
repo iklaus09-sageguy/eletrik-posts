@@ -1,0 +1,4 @@
+Interruptor inteligente não é só trocar: ele fica ligado o tempo todo e muitos modelos precisam do neutro na caixinha — que na maioria das casas não está lá.
+Consumo em espera: ~1 W cada, uns 3 kWh/mês para 4 interruptores. Um de 10 A em 127 V aguenta ~1.270 W: lustre de LED sim, chuveiro nunca.
+Conteúdo informativo — desligue o disjuntor antes de mexer.
+#casainteligente #interruptor #automacao #instalacaoeletrica #eletrikhub

@@ -1,0 +1,4 @@
+String box não é enfeite: é o ponto de corte e proteção do lado de corrente contínua. Dez placas em série dão ~490 V CC — e placa no sol está sempre energizada.
+Chave seccionadora CC, DPS CC aterrado, fusíveis quando há strings em paralelo e peças feitas para CC. Nunca solte o conector com o sistema gerando.
+Conteúdo informativo — manutenção só por profissional habilitado.
+#energiasolar #stringbox #fotovoltaica #segurancaeletrica #eletrikhub
