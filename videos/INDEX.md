@@ -102,7 +102,7 @@
 | 98 | Garantia solar: o que cobre? | 1min44 | `videos/98-garantia-solar/video.mp4` |
 | 99 | Geladeira precisa de circuito próprio? | 1min33 | `videos/99-geladeira-tomada/video.mp4` |
 | 100 | Máquina de solda em casa: aguenta? | 1min31 | `videos/100-maquina-solda/video.mp4` |
-| 100 | Piscina aquecida: quanto custa? | 1min33 | `videos/100-bomba-calor/video.mp4` |
+| 101 | Piscina aquecida: quanto custa? | 1min33 | `videos/101-bomba-calor/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
