@@ -1,0 +1,4 @@
+Máquina de solda pequena, corrente grande: soldando a 140 A, o arco usa ~3.500 W e a máquina puxa ~4.100 W da tomada — ~19 A em 220 V ou ~32 A em 127 V.
+Circuito próprio conforme o manual (corrente de entrada I1), extensão grossa e desenrolada, máquina aterrada e respeito ao ciclo de trabalho.
+Conteúdo informativo — máscara, luva e nada inflamável por perto.
+#soldagem #maquinadesolda #instalacaoeletrica #eletricista #eletrikhub

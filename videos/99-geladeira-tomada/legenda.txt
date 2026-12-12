@@ -1,0 +1,4 @@
+Geladeira não precisa de circuito só dela, mas precisa de tomada só dela. Rodando, uma de 150 W puxa ~1,2 A; na partida do compressor, ~7 A. Somada a um micro-ondas de 1.400 W no mesmo benjamim: pico de ~18 A numa tomada de 10 A.
+Tomada com terra, sem benjamim, e espere ~5 minutos para religar depois de desligar.
+Conteúdo informativo — DR caindo quando ela liga é sinal de fuga: chame o técnico.
+#geladeira #tomada #instalacaoeletrica #segurancaeletrica #eletrikhub

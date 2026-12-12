@@ -1,0 +1,4 @@
+Bomba de calor não esquenta a água com resistência: tira calor do ar, com COP ~5. Piscina de 30.000 L, +5 °C ≈ 175 kWh de calor: ~R$ 157 com resistência, ~R$ 31 com bomba de calor.
+Capa térmica à noite (a evaporação é a maior perda), circuito exclusivo com DR e equipotencialização, e confira o COP em dia frio.
+Valores aproximados — peça um dimensionamento para a sua piscina.
+#piscina #bombadecalor #eficienciaenergetica #energiasolar #eletrikhub

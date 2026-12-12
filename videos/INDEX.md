@@ -99,6 +99,10 @@
 | 95 | Cerca elétrica: assusta ou mata? | 1min34 | `videos/95-cerca-eletrica/video.mp4` |
 | 96 | Patinete e bike elétrica: cuidado ao carregar | 1min30 | `videos/96-patinete-bateria/video.mp4` |
 | 97 | Interruptor inteligente: é só trocar? | 1min34 | `videos/97-interruptor-wifi/video.mp4` |
+| 98 | Garantia solar: o que cobre? | 1min44 | `videos/98-garantia-solar/video.mp4` |
+| 99 | Geladeira precisa de circuito próprio? | 1min33 | `videos/99-geladeira-tomada/video.mp4` |
+| 100 | Máquina de solda em casa: aguenta? | 1min31 | `videos/100-maquina-solda/video.mp4` |
+| 100 | Piscina aquecida: quanto custa? | 1min33 | `videos/100-bomba-calor/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
