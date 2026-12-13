@@ -1,0 +1,33 @@
+/* EletriK - Aquário e fonte de pet */
+const aqua = () => `<rect x="-150" y="-90" width="300" height="180" rx="10" fill="#BFE3FF" class="ol"/><rect x="-150" y="-90" width="300" height="30" fill="#3A4152"/><path d="M-140,-40 q20,-10 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0" stroke="#fff" stroke-width="4" fill="none"/><path d="M-60,30 q20,-20 40,0 q-20,20 -40,0 z M-20,30 l14,-12 v24 z" fill="${K.orange}"/><path d="M80,90 q-10,-50 10,-80 M100,90 q10,-40 -5,-70" stroke="#22A55A" stroke-width="6" fill="none"/>`;
+const plugT = () => `<rect x="-55" y="-70" width="110" height="140" rx="14" fill="#fff" class="ol"/><circle r="34" fill="#E8ECF5" class="ol" style="stroke-width:4"/><circle cx="-12" cy="-4" r="6" fill="${K.navy}"/><circle cx="12" cy="-4" r="6" fill="${K.navy}"/><circle cx="0" cy="16" r="6" fill="${K.navy}"/>`;
+const drp = () => `<path d="M0,-18 C10,-6 14,0 14,7 A14,14 0 0 1 -14,7 C-14,0 -10,-6 0,-18 Z" fill="#4DA8FF" class="ol" style="stroke-width:3"/>`;
+const loop = () => `<path d="M-160,-100 V60 Q-160,140 -80,140 Q0,140 0,60 V-20" stroke="${K.navy}" stroke-width="10" fill="none"/>`;
+const bowl = () => `<path d="M-90,0 H90 L70,60 H-70 Z" fill="#E8ECF5" class="ol"/><path d="M-80,10 H80" stroke="#4DA8FF" stroke-width="10"/><path d="M0,-50 q-15,25 0,50" stroke="#4DA8FF" stroke-width="6" fill="none"/>`;
+const heat = () => `<rect x="-14" y="-80" width="28" height="160" rx="14" fill="#E8ECF5" class="ol" style="stroke-width:4"/><rect x="-8" y="-20" width="16" height="80" rx="6" fill="#E0301E"/>`;
+const IT=[['LAÇO de gotejamento em todos os fios',`<g transform="scale(.22)">${loop()}</g>`],['tomada ALTA e circuito com DR',`<g transform="scale(.35)">${breakerIcon('aq')}</g>`],['mão na água? DESLIGA antes',`<g transform="scale(1.1)">${drp()}</g>`],['aquecedor SÓ dentro da água',`<g transform="scale(.3)">${heat()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'AQUÁRIO E PET') + T(540,495,84,'ÁGUA E TOMADA') +
+    T(540,640,100,'CUIDADO!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-40,-30) scale(.9)">${aqua()}</g><g transform="translate(140,130) scale(.7)">${plugT()}</g><g transform="translate(70,90)">${drp()}</g>`)}</g>` + kikoCover() + coverBanner('AQUÁRIO E PET'),
+  titles: [[0,2,'A água nunca chega?','chega'],[3,4,'Mas atenção!','atenção'],[5,5,'Água, mão e tomada','mão'],[6,6,'Fica até o final!','final'],[7,7,'O laço no fio','laço'],
+    [8,11,'A conta','conta'],[12,16,'4 cuidados','cuidados'],[17,17,'E o pet?','pet'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[4,5]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-40,-30) scale(.9)">${aqua()}</g><g transform="translate(140,130) scale(.7)">${plugT()}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('A água nunca','chega lá!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'nunca?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('es', box(880,460,'a água escorre pelo fio',`<g transform="translate(-200,-40) scale(.9)">${aqua()}</g><path d="M-80,40 V120 H220 V40" stroke="${K.navy}" stroke-width="10" fill="none"/>${[[-80,70],[40,120],[150,120],[220,80]].map(([x,y])=>`<g transform="translate(${x},${y-18}) scale(.8)">${drp()}</g>`).join('')}<g transform="translate(260,-20) scale(.8)">${plugT()}</g><g transform="translate(320,-80) scale(.7)">${sparkIcon()}</g>`), {x:540,y:620, in:s(4), out:s(5)});
+    el('mx', box(440,440,'tudo junto',`<g transform="translate(0,-30) scale(.75)">${aqua()}</g>${T(0,110,34,'água + mão',{c:'r9',fill:K.navy})}${T(0,160,34,'+ elétrica',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','O laço',`<g transform="translate(0,45) scale(.25)">${loop()}</g>`],['2','O consumo',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['3','O pet',`<g transform="translate(0,45) scale(.5)">${bowl()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('lc', box(880,460,'laço de gotejamento',`<g transform="translate(-60,-20) scale(.9)">${loop()}</g><g transform="translate(-130,10) scale(.9)">${drp()}</g><g transform="translate(-130,110) scale(.9)">${drp()}</g><g transform="translate(-60,-60) scale(.6)">${plugT()}</g>${T(220,-30,40,'a água pinga',{c:'r9',fill:K.navy})}${T(220,30,40,'na barriga do fio',{c:'r9',fill:K.blue})}${T(220,100,36,'e não chega no plugue',{c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,40,'aquário 100 L: aquecedor 100 W × 30%')}${T(0,-120,40,'≈ 0,7 kWh/dia',{c:'r9',fill:K.orange})}`+sub('c1',0,0,`${T(0,-50,40,'+ filtro 10 W + luz 15 W ≈ 0,36 kWh/dia',{c:'r9',fill:K.navy})}`)+sub('c2',0,0,`${T(0,20,50,'≈ 32 kWh ≈ R$ 29/mês',{c:'r9',fill:K.blue})}`)+sub('c3',0,0,`<rect x="-400" y="70" width="800" height="4" fill="#E8ECF5"/><g transform="translate(-320,150) scale(.6)">${bowl()}</g>${T(50,165,40,'fonte pet 2 W ≈ R$ 1,30/mês',{c:'r9',fill:'#22A55A'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('pt', box(880,460,'e o pet?',`<g transform="translate(-230,20) scale(1.3)">${bowl()}</g>${T(160,-60,40,'fonte de BAIXA TENSÃO',{c:'r9',fill:'#22A55A'})}${T(160,10,36,'é mais segura',{c:'r9',fill:K.navy})}${T(160,100,40,'proteja o fio:',{c:'r9',fill:K.navy})}${T(160,150,40,'filhote MORDE',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'mão na água,')}${T(0,10,52,'APARELHO DESLIGADO',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(18), out:s(19)});
+    el('resumo', box(880,460,null,`<g transform="translate(-240,0) scale(.6)">${aqua()}</g>${T(-90,-30,42,'laço no FIO',{a:'start',c:'r9',fill:K.blue})}${T(-90,50,42,'e DR',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});

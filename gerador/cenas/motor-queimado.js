@@ -1,0 +1,32 @@
+/* EletriK - Motor elétrico queimado */
+const mtr = (hot=false) => `<rect x="-120" y="-70" width="200" height="140" rx="30" fill="${hot?'#E0301E':'#2B6CD8'}" class="ol"/>${[-80,-50,-20,10,40].map(x=>`<path d="M${x},-70 V70" stroke="${hot?'#B02010':'#1E4FA8'}" stroke-width="6"/>`).join('')}<rect x="80" y="-14" width="70" height="28" rx="6" fill="#9AA3B5" class="ol" style="stroke-width:4"/><rect x="-100" y="70" width="40" height="20" fill="${K.navy}"/><rect x="20" y="70" width="40" height="20" fill="${K.navy}"/>`;
+const coil = (hot=false) => `<ellipse cx="0" cy="0" rx="110" ry="80" fill="${hot?'#5A3A20':'#C2782E'}" class="ol"/>${[90,70,50,30].map(r=>`<ellipse cx="0" cy="0" rx="${r}" ry="${r*.72}" fill="none" stroke="${hot?'#3A2410':'#E0A050'}" stroke-width="5"/>`).join('')}<ellipse rx="22" ry="16" fill="#fff" class="ol" style="stroke-width:3"/>`;
+const smk = () => `<circle cx="0" cy="0" r="20" fill="#9AA3B5" opacity=".8"/><circle cx="20" cy="-26" r="26" fill="#9AA3B5" opacity=".7"/><circle cx="48" cy="-56" r="30" fill="#9AA3B5" opacity=".6"/>`;
+const capM = () => `<rect x="-35" y="-60" width="70" height="120" rx="14" fill="#2B6CD8" class="ol"/>${T(0,8,22,'µF',{c:'r9',fill:'#fff'})}`;
+const bear = () => `<circle r="40" fill="#C9CED9" class="ol"/><circle r="18" fill="#fff" class="ol" style="stroke-width:3"/>${[0,60,120,180,240,300].map(a=>`<circle cx="0" cy="-29" r="7" fill="#5A6275" transform="rotate(${a})"/>`).join('')}`;
+const IT=[['ZUMBE e não parte: capacitor ou eixo',`<g transform="scale(.35)">${capM()}</g>`],['quente DEMAIS: sobrecarga ou ventilação',`<g transform="scale(.45)">${thermoIcon()}</g>`],['liga e desliga TODA HORA',T(0,12,28,'↻',{c:'r9',fill:K.blue})],['barulho de ROLAMENTO',`<g transform="scale(.55)">${bear()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'MOTOR QUEIMOU') + T(540,495,84,'POR QUÊ?') +
+    T(540,640,100,'TEM CAUSA!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-30,40) scale(1.2)">${mtr(true)}</g><g transform="translate(40,-90)">${smk()}</g>`)}</g>` + kikoCover() + coverBanner('MOTOR QUEIMADO'),
+  titles: [[0,2,'Compra outro?','outro'],[3,4,'Mas atenção!','atenção'],[5,5,'O novo queima igual','novo'],[6,6,'Fica até o final!','final'],[7,7,'O que queima','queima'],
+    [8,11,'A conta do calor','calor'],[12,16,'4 sinais','sinais'],[17,17,'Bomba a seco','seco'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-30,40) scale(1.2)">${mtr(true)}</g><g transform="translate(40,-90)">${smk()}</g><g transform="translate(170,-120) scale(.55)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Compra outro,','é assim mesmo!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('cs', box(880,480,'tem causa',`<g transform="translate(-250,0)">${mtr()}</g>${T(160,-110,38,'tensão baixa',{c:'r9',fill:K.navy})}${T(160,-50,38,'capacitor fraco',{c:'r9',fill:K.navy})}${T(160,10,38,'eixo travado',{c:'r9',fill:K.navy})}${T(160,70,38,'sem ventilação',{c:'r9',fill:K.navy})}${T(0,180,34,'motor não queima SOZINHO',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('nv', box(440,440,'sem achar a causa',`<g transform="translate(0,-30) scale(.9)">${mtr(true)}</g>${T(0,110,34,'o NOVO',{c:'r9',fill:K.navy})}${T(0,160,34,'queima igual',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','O calor',`<g transform="translate(0,40) scale(.6)">${thermoIcon()}</g>`],['2','A conta',T(0,70,60,'I²',{c:'r9',fill:K.blue})],['3','Os sinais',`<g transform="translate(0,40) scale(.6)">${alertIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('vz', box(880,460,'o verniz cozinha',`${sub('v0',-210,0,`<g transform="translate(0,-30) scale(.9)">${coil()}</g>${T(0,110,34,'verniz isolante',{c:'r9',fill:'#22A55A'})}`)}${sub('v1',210,0,`<g transform="translate(0,-30) scale(.9)">${coil(true)}</g>${T(0,110,34,'calor demais',{c:'r9',fill:'#E0301E'})}`)}`), {x:540,y:620, in:s(7), out:s(8), subs:[['v0',s(7,.2)],['v1',s(7,.55)]]});
+    el('ct', box(880,500,null,`${T(0,-170,38,'+10% de corrente (tensão baixa ou esforço)')}`+sub('c1',0,0,`${T(0,-95,48,'1,1² ≈ 1,21 → ~21% mais calor',{c:'r9',fill:K.orange})}`)+sub('c2',0,0,`<rect x="-400" y="-50" width="800" height="4" fill="#E8ECF5"/>${T(0,15,42,'cada +10 °C acima do limite:',{c:'r9',fill:K.navy})}${T(0,75,50,'vida do isolamento ÷ 2',{c:'r9',fill:'#E0301E'})}`)+sub('c3',0,0,`${T(0,170,44,'ANOS viram MESES',{c:'r9',fill:'#E0301E'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('sc', box(880,460,'bomba a seco',`<g transform="translate(-230,10) scale(1.1)">${mtr(true)}</g><g transform="translate(-180,-90)">${smk()}</g>${T(180,-40,44,'NUNCA a seco',{c:'r9',fill:'#E0301E'})}${T(180,30,36,'a água resfria',{c:'r9',fill:K.navy})}${T(180,80,36,'o selo e a bomba',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'antes de trocar o motor,')}${T(0,10,56,'DESCUBRA A CAUSA',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(18), out:s(19)});
+    el('resumo', box(880,460,null,`<g transform="translate(-260,10) scale(.8)">${mtr(true)}</g>${T(-110,-30,42,'queimado é SINTOMA',{a:'start',c:'r9',fill:K.navy})}${T(-110,50,42,'a doença: CALOR',{a:'start',c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});

@@ -1,0 +1,32 @@
+/* EletriK - Pisca-pisca de Natal */
+const tree = () => `<path d="M0,-150 L90,-40 H50 L120,60 H70 L140,150 H-140 L-70,60 H-120 L-50,-40 H-90 Z" fill="#22A55A" class="ol"/><rect x="-20" y="150" width="40" height="40" fill="#8A5A2E" class="ol" style="stroke-width:4"/><path d="M0,-175 l8,16 l18,2 l-13,12 l4,18 l-17,-9 l-17,9 l4,-18 l-13,-12 l18,-2 z" fill="#FFD84D" class="ol" style="stroke-width:3"/>`;
+const lights = (n=12) => Array.from({length:n},(_,i)=>{const x=-110+i*20,y=(i%2?10:-10);return `<circle cx="${x}" cy="${y}" r="9" fill="${['#E0301E','#FFD84D','#4DA8FF','#22A55A'][i%4]}" class="ol" style="stroke-width:3"/>`;}).join('');
+const wireL = () => `<path d="M-130,0 Q-60,30 0,0 T130,0" stroke="#2A8A40" stroke-width="5" fill="none"/>${lights(13)}`;
+const inc = () => `<circle cx="0" cy="-10" r="16" fill="#FFE27A" class="ol" style="stroke-width:3"/><rect x="-7" y="6" width="14" height="14" fill="#9AA3B5"/>`;
+const timer = () => `<rect x="-55" y="-55" width="110" height="110" rx="14" fill="#fff" class="ol"/><circle r="36" fill="#E8ECF5" class="ol" style="stroke-width:4"/><path d="M0,0 V-26 M0,0 L18,10" stroke="${K.navy}" stroke-width="6" stroke-linecap="round"/>`;
+const IT=[['selo INMETRO; fio rachado vai pro lixo',T(0,12,24,'✓',{c:'r9',fill:'#22A55A'})],['respeite o limite de EMENDA',`<g transform="scale(.25)">${wireL()}</g>`],['externo: modelo EXTERNO + DR',`<g transform="scale(.35)">${breakerIcon('pn')}</g>`],['desligue ao DORMIR (use TIMER)',`<g transform="scale(.4)">${timer()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'PISCA-PISCA') + T(540,495,84,'QUANTO GASTA?') +
+    T(540,640,100,'R$ 5 NO MÊS',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(0,10) scale(1)">${tree()}</g><g transform="translate(0,20) scale(.9)">${wireL()}</g>`)}</g>` + kikoCover() + coverBanner('PISCA-PISCA'),
+  titles: [[0,2,'A conta vai explodir?','explodir'],[3,4,'Mas atenção!','atenção'],[5,5,'Incêndio na árvore','Incêndio'],[6,6,'Fica até o final!','final'],[7,7,'LED x antigo','LED'],
+    [8,11,'A conta','conta'],[12,16,'4 cuidados','cuidados'],[17,17,'Nada de prego!','prego'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-20,10) scale(1)">${tree()}</g><g transform="translate(-20,20) scale(.9)">${wireL()}</g><g transform="translate(160,-110) scale(.6)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('A noite toda?','A conta explode!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('rk', box(880,460,'o risco de verdade',`<g transform="translate(-230,0) scale(1.3)">${wireL()}</g><g transform="translate(-120,-70) scale(.8)">${sparkIcon()}</g>${T(200,-60,40,'fio ruim',{c:'r9',fill:'#E0301E'})}${T(200,0,40,'emenda demais',{c:'r9',fill:'#E0301E'})}${T(200,60,40,'tomada na chuva',{c:'r9',fill:'#E0301E'})}${T(0,170,34,'LED gasta POUCO',{c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('fg', box(440,440,'todo fim de ano',`<g transform="translate(0,-10) scale(.7)">${tree()}</g><g transform="translate(70,-60) scale(1)">${sparkIcon()}</g>${T(0,170,32,'incêndio na árvore',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','Consumo',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['2','Escolher',T(0,70,50,'✓',{c:'r9',fill:'#22A55A'})],['3','Cuidados',`<g transform="translate(0,45) scale(.5)">${timer()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('lx', box(880,460,'LED × antigo',`${sub('a0',-210,0,`<g transform="translate(0,-50) scale(2)">${inc()}</g>${T(0,60,34,'incandescente',{c:'r9',fill:K.navy})}${T(0,110,36,'esquenta',{c:'r9',fill:'#E0301E'})}`)}${sub('a1',210,0,`<g transform="translate(0,-50) scale(2.4)"><circle r="10" fill="#4DA8FF" class="ol" style="stroke-width:2"/></g>${T(0,60,34,'LED',{c:'r9',fill:K.navy})}${T(0,110,36,'~5× MENOS',{c:'r9',fill:'#22A55A'})}`)}`), {x:540,y:620, in:s(7), out:s(8), subs:[['a0',s(7,.2)],['a1',s(7,.5)]]});
+    el('ct', box(880,500,null,`${T(0,-170,44,'5 piscas LED × 6 W × 6 h × 30 dias')}`+sub('c1',0,0,`${T(0,-95,48,'≈ 5,4 kWh ≈ R$ 5/mês',{c:'r9',fill:'#22A55A'})}`)+sub('c2',0,0,`${T(0,-15,42,'antigos 40 W: ≈ 36 kWh ≈ R$ 32',{c:'r9',fill:K.orange})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,120,44,'a conta NÃO explode',{c:'r9',fill:K.blue})}${T(0,180,44,'pisca ruim: FOGO',{c:'r9',fill:'#E0301E'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('pg', box(880,460,'nada de prego',`<g transform="translate(-200,0) scale(1.3)">${wireL()}</g><path d="M-200,-90 V20" stroke="#5A6275" stroke-width="10"/><path d="M-230,-90 H-170" stroke="#5A6275" stroke-width="12"/><g transform="translate(-160,40) scale(.8)">${sparkIcon()}</g>${T(200,-30,40,'fura a isolação',{c:'r9',fill:K.navy})}${T(200,40,44,'e dá CHOQUE',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,40,'no Natal, o perigo não é a conta')}${T(0,10,64,'É O FIO',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(18), out:s(19)});
+    el('resumo', box(880,460,null,`<g transform="translate(-270,10) scale(.6)">${tree()}</g>${T(-140,-50,40,'LED gasta pouco',{a:'start',c:'r9',fill:'#22A55A'})}${T(-140,10,40,'emende pouco',{a:'start',c:'r9',fill:K.blue})}${T(-140,70,40,'desligue ao dormir',{a:'start',c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
