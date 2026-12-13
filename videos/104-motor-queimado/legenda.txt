@@ -1,0 +1,3 @@
+Motor não queima sozinho: tensão baixa, capacitor fraco, eixo travado ou falta de ventilação. Com +10% de corrente o calor sobe ~21% (I²), e cada +10 °C acima do limite corta pela metade a vida do isolamento — anos viram meses.
+Sinais: zumbe e não parte, esquenta demais, liga e desliga toda hora, barulho de rolamento. E bomba nunca a seco! Antes de trocar o motor, descubra a causa.
+#motoreletrico #bombadagua #manutencao #eletricista #eletrikhub

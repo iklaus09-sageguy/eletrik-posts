@@ -103,6 +103,10 @@
 | 99 | Geladeira precisa de circuito próprio? | 1min33 | `videos/99-geladeira-tomada/video.mp4` |
 | 100 | Máquina de solda em casa: aguenta? | 1min31 | `videos/100-maquina-solda/video.mp4` |
 | 101 | Piscina aquecida: quanto custa? | 1min33 | `videos/101-bomba-calor/video.mp4` |
+| 102 | Aterramento do sistema solar | 1min26 | `videos/102-aterramento-solar/video.mp4` |
+| 103 | Pisca-pisca de Natal: consumo e cuidados | 1min29 | `videos/103-pisca-natal/video.mp4` |
+| 104 | Motor elétrico queimado: por quê? | 1min26 | `videos/104-motor-queimado/video.mp4` |
+| 105 | Aquário e fonte de pet: cuidados | 1min28 | `videos/105-aquario-pet/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

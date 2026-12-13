@@ -1,0 +1,4 @@
+Ninguém encosta na placa solar… até encostar. Com uma falha de isolação, a moldura e a estrutura ficam energizadas: uma string de ~490 V CC com mão molhada (~1.000 Ω) dá ≈ 490 mA — mais de 15× o limite de 30 mA.
+Aterrado, a corrente de falha vai pro terra e o inversor desliga. Os 4 pontos: moldura e estrutura no terra, inversor aterrado, tudo no mesmo terra da casa e DPS com cabo de terra curto. Alarme de isolação no app? Chame o instalador.
+Valores ilustrativos — siga a NBR 16690 e o projeto do seu sistema.
+#energiasolar #aterramento #fotovoltaico #segurancaeletrica #eletrikhub
