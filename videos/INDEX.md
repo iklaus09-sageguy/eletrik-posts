@@ -107,6 +107,10 @@
 | 103 | Pisca-pisca de Natal: consumo e cuidados | 1min29 | `videos/103-pisca-natal/video.mp4` |
 | 104 | Motor elétrico queimado: por quê? | 1min26 | `videos/104-motor-queimado/video.mp4` |
 | 105 | Aquário e fonte de pet: cuidados | 1min28 | `videos/105-aquario-pet/video.mp4` |
+| 106 | Solar e chuveiro elétrico: dá pra zerar o banho? | 1min32 | `videos/106-solar-chuveiro/video.mp4` |
+| 107 | Sauna elétrica: potência e circuito | 1min28 | `videos/107-sauna-eletrica/video.mp4` |
+| 108 | Tomada no piso: cuidados | 1min21 | `videos/108-tomada-piso/video.mp4` |
+| 109 | Elevador em casa: circuito e segurança | 1min19 | `videos/109-elevador-casa/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

@@ -1,0 +1,4 @@
+A placa não precisa aguentar a potência do chuveiro: ela só precisa gerar a energia que ele gasta no mês. Chuveiro de 5.500 W, 40 min por dia ≈ 110 kWh/mês (≈ R$ 99). Uma placa de 550 W gera ≈ 60 kWh/mês — duas placas a mais pagam o banho.
+O banho é à noite, a geração é de dia: quem liga os dois são os créditos (valem 5 anos). A conta não zera de vez: fica a taxa mínima e parte do fio B (Lei 14.300).
+Valores aproximados — peça uma simulação para o seu consumo.
+#energiasolar #chuveiroeletrico #creditosdeenergia #lei14300 #eletrikhub

@@ -1,0 +1,4 @@
+Elevador ou plataforma em casa não vai "na tomada da garagem". Motor de ~2.200 W em 220 V ≈ 12 A rodando, mas na partida puxa 5 a 6× isso — por isso disjuntor curva C, do tamanho que o fabricante pede.
+Gasta pouco (20 viagens/dia ≈ 11 kWh ≈ R$ 10/mês), mas pede circuito exclusivo, DR, estrutura aterrada e descida de emergência. Nunca mexa no sensor de porta nem no fim de curso.
+Conteúdo informativo — projeto e manutenção com empresa habilitada.
+#elevador #acessibilidade #motoreletrico #segurancaeletrica #eletrikhub
