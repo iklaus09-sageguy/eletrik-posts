@@ -1,0 +1,4 @@
+Uma lavadora de 1.800 W em 127 V puxa ≈ 14 A: passa do limite da tomada de 10 A — use a de 20 A (pino grosso).
+Extensão de 20 m com fio de 1 mm²: queda de ~10 V e ~135 W esquentando o fio. Com 2,5 mm²: ~4 V e ~54 W. Desenrole o carretel inteiro, use DR, deixe a emenda longe da água e nunca aponte o jato para a tomada.
+Conteúdo informativo.
+#lavadoradealtapressao #extensao #tomada #segurancaeletrica #eletrikhub

@@ -111,6 +111,10 @@
 | 107 | Sauna elétrica: potência e circuito | 1min28 | `videos/107-sauna-eletrica/video.mp4` |
 | 108 | Tomada no piso: cuidados | 1min21 | `videos/108-tomada-piso/video.mp4` |
 | 109 | Elevador em casa: circuito e segurança | 1min19 | `videos/109-elevador-casa/video.mp4` |
+| 110 | Solar e ar-condicionado: quantas placas? | 1min27 | `videos/110-solar-ar/video.mp4` |
+| 111 | Placa solar na laje: direção e inclinação | 1min28 | `videos/111-solar-laje/video.mp4` |
+| 112 | Lavadora de alta pressão: tomada e extensão | 1min22 | `videos/112-lavadora-pressao/video.mp4` |
+| 113 | Lâmpada piscando: as causas | 1min29 | `videos/113-lampada-piscando/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

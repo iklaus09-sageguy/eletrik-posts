@@ -1,0 +1,4 @@
+Na laje, deitar a placa é fácil, mas rende menos: no Brasil o ideal é virar para o norte, com inclinação perto da latitude (SP ≈ 23°) e nunca menos de 10°, para a chuva lavar.
+Exemplo com 10 placas: ≈ 600 kWh/mês bem posicionadas; deitadas ≈ 550; viradas para o sul ≈ 430 — até 170 kWh (≈ R$ 150) perdidos por mês. Cuide da distância entre fileiras, da vedação dos furos e da fixação contra o vento.
+Valores aproximados — peça uma simulação para o seu telhado.
+#energiasolar #fotovoltaico #laje #instalacaosolar #eletrikhub

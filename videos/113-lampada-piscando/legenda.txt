@@ -1,0 +1,4 @@
+Se pisca uma lâmpada só, pode ser ela ou o bocal. Se piscam várias, o problema é a instalação — muitas vezes uma conexão frouxa.
+Chuveiro de 5.500 W em 220 V ≈ 25 A. Com fiação boa (0,2 Ω) a tensão cai ~5 V; com uma conexão frouxa de 1 Ω, cai 25 V e a conexão dissipa ≈ 625 W de calor. Pisca com o chuveiro: chame um eletricista. Pisca a rua toda: chame a distribuidora. Neutro solto queima aparelhos.
+Conteúdo informativo.
+#lampada #maucontato #instalacaoeletrica #segurancaeletrica #eletrikhub
