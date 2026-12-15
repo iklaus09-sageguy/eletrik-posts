@@ -1,0 +1,30 @@
+/* EletriK - Lavadora de alta pressão */
+const wash = () => `<rect x="-70" y="-60" width="140" height="120" rx="20" fill="#F2C200" class="ol"/><circle cx="-40" cy="70" r="20" fill="${K.navy}" class="ol" style="stroke-width:4"/><circle cx="40" cy="70" r="20" fill="${K.navy}" class="ol" style="stroke-width:4"/><path d="M70,-20 Q130,-20 140,-70 L200,-90" stroke="${K.navy}" stroke-width="8" fill="none"/>${[0,1,2].map(i=>`<path d="M205,${-92+i*6} l40,${-20+i*14}" stroke="#7FD0FF" stroke-width="5"/>`).join('')}`;
+const reel = () => `<circle r="60" fill="${K.orange}" class="ol"/><circle r="40" fill="#1E2433"/>${[30,22,14].map(r=>`<circle r="${r}" fill="none" stroke="#5A6275" stroke-width="4"/>`).join('')}<circle r="8" fill="#9AA3B5"/>`;
+const pin = (g) => `<rect x="-50" y="-60" width="100" height="120" rx="14" fill="#fff" class="ol"/><circle r="36" fill="#E8ECF5" class="ol" style="stroke-width:4"/><circle cx="-13" cy="-4" r="${g?9:5}" fill="${K.navy}"/><circle cx="13" cy="-4" r="${g?9:5}" fill="${K.navy}"/><circle cx="0" cy="18" r="${g?9:5}" fill="${K.navy}"/>`;
+const IT=[['tomada de 20 A',`<g transform="scale(.45)">${pin(true)}</g>`],['extensão 2,5 mm² e CURTA',`<g transform="scale(.4)">${reel()}</g>`],['DR e emenda LONGE da água',`<g transform="scale(.35)">${breakerIcon('lv')}</g>`],['NUNCA o jato na tomada ou no fio',`<g transform="scale(.8)">${dropIcon()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'LAVADORA') + T(540,495,84,'QUALQUER EXTENSÃO?') +
+    T(540,640,100,'NÃO!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-90,20)">${wash()}</g><g transform="translate(110,130) scale(.8)">${reel()}</g>`)}</g>` + kikoCover() + coverBanner('LAVADORA'),
+  titles: [[0,2,'Qualquer extensão?','extensão'],[3,4,'Mas atenção!','atenção'],[5,5,'E a água?','água'],[6,6,'Fica até o final!','final'],[7,7,'A tomada certa','tomada'],
+    [8,11,'A conta','conta'],[12,16,'4 cuidados','cuidados'],[17,17,'Desenrole!','Desenrole'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-110,40)">${wash()}</g><g transform="translate(110,140) scale(.7)">${reel()}</g><g transform="translate(160,-110) scale(.6)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Qualquer extensão','do armário serve!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(360,84,'qualquer uma?',K.navy,'#fff',42), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('cr', box(880,460,'a corrente',`<g transform="translate(-280,20)">${wash()}</g>${T(180,-40,44,'1.800 W em 127 V',{c:'r9',fill:K.navy})}${T(180,50,80,'≈ 14 A',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('ag', box(440,440,'e a água',`<g transform="translate(-60,-20) scale(.7)">${pin(false)}</g><g transform="translate(60,-60)">${dropIcon()}</g><g transform="translate(90,0)">${dropIcon()}</g>${T(0,130,34,'perto da tomada',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','A tomada',`<g transform="translate(0,45) scale(.5)">${pin(true)}</g>`],['2','A extensão',`<g transform="translate(0,45) scale(.5)">${reel()}</g>`],['3','A água',`<g transform="translate(0,35) scale(.9)">${dropIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('tm', box(880,460,'a tomada certa',`${sub('t0',-210,0,`<g transform="translate(0,-30) scale(1.1)">${pin(false)}</g>${T(0,100,36,'10 A: até ~1.270 W',{c:'r9',fill:'#E0301E'})}`)}${sub('t1',210,0,`<g transform="translate(0,-30) scale(1.1)">${pin(true)}</g>${T(0,100,36,'20 A: pino GROSSO',{c:'r9',fill:'#22A55A'})}`)}`), {x:540,y:620, in:s(7), out:s(8), subs:[['t0',s(7,.1)],['t1',s(7,.55)]]});
+    el('ct', box(880,500,null,`${T(0,-170,34,'extensão 20 m, fio 1 mm² (40 m de fio) ≈ 0,7 Ω')}`+sub('c1',0,0,`${T(0,-95,44,'14 A: cai ~10 V e esquenta ~135 W',{c:'r9',fill:'#E0301E'})}`)+sub('c2',0,0,`${T(0,-15,44,'fio 2,5 mm²: ~4 V e ~54 W',{c:'r9',fill:'#22A55A'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,130,52,'motor forte, extensão FRIA',{c:'r9',fill:K.blue})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('dz', box(880,460,'desenrole o carretel',`<g transform="translate(-240,0) scale(1.6)">${reel()}</g><g transform="translate(-170,-80) scale(.9)">${sparkIcon()}</g>${T(170,-40,34,'enrolado, o calor não sai',{c:'r9',fill:K.navy})}${T(160,40,48,'e DERRETE',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'lavadora = 14 A')}${T(0,10,52,'TOMADA DE 20 A',{c:'r9',fill:K.blue})}`+sub('rr',0,120,pill(420,80,'+ extensão grossa',K.orange,'#fff',34))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-270,10) scale(.9)">${reel()}</g>${T(-160,-60,38,'fio GROSSO',{a:'start',c:'r9',fill:K.blue})}${T(-160,0,38,'carretel DESENROLADO',{a:'start',c:'r9',fill:K.navy})}${T(-160,60,38,'e DR',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
