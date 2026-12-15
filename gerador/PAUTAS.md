@@ -7,7 +7,7 @@ Disjuntor caindo · Tomada derretendo · DR desarmando · Chuveiro queimando res
 ## Ideias em aberto
 - Cortador de grama elétrico: extensão e cuidados
 - Tomada externa: qual usar na área de fora
-- Chaleira elétrica: consumo e tomada
+- Câmera de segurança e interfone: alimentação e nobreak
 - Secador de cabelo no banheiro: cuidados
 
 
