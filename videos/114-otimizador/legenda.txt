@@ -1,0 +1,4 @@
+Placas em série funcionam como uma mangueira: uma dobra (sombra) derruba a fileira inteira. O otimizador fica atrás de cada placa e deixa cada uma trabalhar sozinha.
+Exemplo: 10 placas de 550 W (5.500 W). Meia sombra em uma placa: com otimizador perde ~275 W; sem, a perda pode passar de 1.000 W nas horas de sombra. Custo ≈ R$ 350 por placa.
+Vale com sombra parcial, telhado com várias águas, monitoramento por placa e desligamento rápido. Telhado limpo: string comum resolve. Valores aproximados — peça simulação.
+#energiasolar #otimizador #fotovoltaico #sombreamento #eletrikhub

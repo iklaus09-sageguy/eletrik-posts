@@ -1,0 +1,4 @@
+O acidente mais comum com cortador elétrico é a lâmina cortar o próprio fio. Com mão molhada e pé na grama (~1.000 Ω), 127 V dão ≈ 127 mA — acima de ~30 mA já há risco ao coração.
+O DR de 30 mA desliga em fração de segundo. Use tomada com DR (ou adaptador com DR), extensão de uso externo sem emendas, mantenha o fio sempre atrás de você e tire da tomada antes de mexer na lâmina. Grama molhada, não.
+Conteúdo informativo.
+#cortadordegrama #dr #choqueeletrico #segurancaeletrica #eletrikhub

@@ -1,0 +1,4 @@
+Desligou o disjuntor, apagaram câmeras, gravador e interfone. Segurança que depende de energia precisa de energia reserva.
+4 câmeras (~5 W) + gravador (15 W) ≈ 35 W ≈ 25 kWh ≈ R$ 23/mês. Uma bateria 12 V 7 Ah (≈ 84 Wh, usando 80%) segura ≈ 2 h. Use fonte nobreak dedicada, tomada própria com DPS (raio entra pelo cabo), cabo separado da rede elétrica, conectores protegidos e o gravador escondido.
+Valores aproximados.
+#cftv #cameradeseguranca #nobreak #dps #eletrikhub

@@ -1,0 +1,4 @@
+Uma fileira de placas pode parar e a casa continua com luz normal, puxando da rede — você só descobre na conta. No app do inversor, olhe a energia do dia (kWh), não a potência do momento.
+Referência: em dia de sol, ≈ 3,5 a 4 kWh por kWp. Um sistema de 5,5 kWp deve fazer ≈ 19 a 22 kWh; se mostrou 13 kWh num céu limpo (≈ −30%), investigue: fileira desligada, sujeira ou sombra nova.
+Valores aproximados — variam com a região e a estação.
+#energiasolar #inversor #monitoramento #manutencaosolar #eletrikhub

@@ -115,6 +115,10 @@
 | 111 | Placa solar na laje: direção e inclinação | 1min28 | `videos/111-solar-laje/video.mp4` |
 | 112 | Lavadora de alta pressão: tomada e extensão | 1min22 | `videos/112-lavadora-pressao/video.mp4` |
 | 113 | Lâmpada piscando: as causas | 1min29 | `videos/113-lampada-piscando/video.mp4` |
+| 114 | Otimizador de potência: quando vale a pena? | 1min29 | `videos/114-otimizador/video.mp4` |
+| 115 | App do inversor: seu solar gera certo? | 1min28 | `videos/115-app-inversor/video.mp4` |
+| 116 | Cortador de grama elétrico: o perigo é o fio | 1min23 | `videos/116-cortador-grama/video.mp4` |
+| 117 | Câmera de segurança: e se faltar luz? | 1min33 | `videos/117-camera-nobreak/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
