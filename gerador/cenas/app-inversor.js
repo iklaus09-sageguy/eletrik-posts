@@ -1,0 +1,32 @@
+/* EletriK - App do inversor */
+const phI = (k='20,1') => `<rect x="-70" y="-120" width="140" height="240" rx="18" fill="${K.navy}" class="ol"/><rect x="-58" y="-100" width="116" height="190" rx="8" fill="#fff"/>${T(0,-60,20,'hoje',{c:'r9',fill:'#9AA3B5'})}${T(0,-20,34,k,{c:'r9',fill:K.blue})}${T(0,10,18,'kWh',{c:'r9',fill:K.navy})}${[0,1,2,3,4,5].map(i=>`<rect x="${-45+i*16}" y="${80-[20,35,50,55,40,25][i]}" width="12" height="${[20,35,50,55,40,25][i]}" fill="#FFC21A"/>`).join('')}`;
+const pvI = (off=false) => `<g transform="skewX(-12)"><rect x="-100" y="-60" width="200" height="120" rx="8" fill="${off?'#5A6275':K.blue}" class="ol"/>${[-50,0,50].map(x=>`<path d="M${x},-54 V54" stroke="#7FA2FF" stroke-width="3"/>`).join('')}<path d="M-94,0 H94" stroke="#7FA2FF" stroke-width="3"/></g>`;
+const meterI = () => `<rect x="-70" y="-90" width="140" height="180" rx="14" fill="#E8ECF5" class="ol"/><rect x="-50" y="-60" width="100" height="40" rx="6" fill="#1E2433"/>${T(0,-32,24,'kWh',{c:'r9',fill:'#7FD49A'})}`;
+const wifi = () => `<path d="M-50,-10 Q0,-55 50,-10 M-32,8 Q0,-20 32,8 M-14,26 Q0,14 14,26" stroke="${K.blue}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="0" cy="40" r="8" fill="${K.blue}"/>`;
+const bulbOn = () => `<path d="M0,-70 C40,-70 60,-40 60,-10 C60,20 30,35 25,60 H-25 C-30,35 -60,20 -60,-10 C-60,-40 -40,-70 0,-70 Z" fill="#FFE27A" class="ol"/><rect x="-25" y="60" width="50" height="30" rx="6" fill="#9AA3B5" class="ol" style="stroke-width:4"/>`;
+const IT=[['olhe a energia do DIA (kWh)',`<g transform="scale(.3)">${phI()}</g>`],['compare dias PARECIDOS',T(0,12,30,'≈',{c:'r9',fill:K.blue})],['ALARME? anote e chame o instalador',`<g transform="scale(.45)">${alertIcon()}</g>`],['app OFFLINE pode ser o WI-FI',`<g transform="scale(.5)">${wifi()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'SEU SOLAR') + T(540,495,84,'GERA CERTO?') +
+    T(540,640,100,'OLHE O APP',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-90,0) scale(1.4)">${pvI()}</g><g transform="translate(130,20) scale(.9)">${phI()}</g>`)}</g>` + kikoCover() + coverBanner('APP DO INVERSOR'),
+  titles: [[0,2,'Instalou, esquece?','esquece'],[3,4,'Mas atenção!','atenção'],[5,5,'Só na conta alta','conta'],[6,6,'Fica até o final!','final'],[7,7,'O que olhar','olhar'],
+    [8,11,'A conta','conta'],[12,16,'4 hábitos','hábitos'],[17,17,'App × medidor','medidor'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[11,11]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-80,10) scale(1.3)">${pvI()}</g><g transform="translate(110,40) scale(.8)">${phI()}</g><g transform="translate(160,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Placa não precisa','de nada. Esquece!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(360,84,'esquece mesmo?',K.navy,'#fff',40), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('fp', box(880,460,'uma fileira parou',`${[0,1,2,3].map(i=>`<g transform="translate(${-300+i*130},-50) scale(.55)">${pvI(i>1)}</g>`).join('')}${T(-170,60,34,'ligadas',{c:'r9',fill:'#22A55A'})}${T(90,60,34,'PARADAS',{c:'r9',fill:'#E0301E'})}<g transform="translate(330,-30) scale(.7)">${bulbOn()}</g>${T(0,160,32,'e a luz da casa continua normal',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('cc', box(440,440,'só descobre',`${T(0,-40,40,'na CONTA',{c:'r9',fill:'#E0301E'})}${T(0,30,40,'um mês depois',{c:'r9',fill:K.navy})}${T(0,120,56,'R$ ↑',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','O que olhar',`<g transform="translate(0,45) scale(.3)">${phI()}</g>`],['2','A conta',T(0,70,50,'kWh',{c:'r9',fill:K.blue})],['3','O que fazer',`<g transform="translate(0,40) scale(.6)">${alertIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('ol1', box(880,460,'o que olhar',`${sub('o0',-210,0,`${T(0,-60,34,'potência (kW)',{c:'r9',fill:'#9AA3B5'})}${T(0,10,40,'muda toda hora',{c:'r9',fill:'#9AA3B5'})}`)}${sub('o1',210,0,`${T(0,-60,34,'ENERGIA DO DIA',{c:'r9',fill:K.blue})}${T(0,10,60,'kWh',{c:'r9',fill:K.blue})}${T(0,80,32,'é esse!',{c:'r9',fill:'#22A55A'})}`)}`), {x:540,y:620, in:s(7), out:s(8), subs:[['o0',s(7,.1)],['o1',s(7,.45)]]});
+    el('ct', box(880,500,null,`${T(0,-170,36,'5,5 kWp × 3,5 a 4 kWh por kWp (dia de sol)')}`+sub('c1',0,0,`${T(0,-95,50,'≈ 19 a 22 kWh no dia',{c:'r9',fill:'#22A55A'})}`)+sub('c2',0,0,`${T(0,-15,46,'app mostrou 13 kWh? ≈ −30%',{c:'r9',fill:'#E0301E'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,120,42,'fileira OFF, sujeira ou sombra',{c:'r9',fill:K.navy})}${T(0,180,40,'vale investigar',{c:'r9',fill:K.blue})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('am', box(880,460,'app × medidor',`${sub('m0',-210,0,`<g transform="translate(0,-30) scale(.7)">${phI()}</g>${T(0,140,36,'app: GERAÇÃO',{c:'r9',fill:'#22A55A'})}`)}${sub('m1',210,0,`<g transform="translate(0,-30) scale(.9)">${meterI()}</g>${T(0,140,34,'medidor: só SOBRA',{c:'r9',fill:K.orange})}`)}`), {x:540,y:620, in:s(17), out:s(18), subs:[['m0',s(17,.1)],['m1',s(17,.5)]]});
+    el('rule', box(880,440,null,`${T(0,-80,44,'dia de sol:')}${T(0,10,56,'3,5 a 4 kWh por kWp',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(18), out:s(19)});
+    el('resumo', box(880,460,null,`<g transform="translate(-280,0) scale(.8)">${phI()}</g>${T(-160,-30,40,'instalou ≠ esqueceu',{a:'start',c:'r9',fill:K.navy})}${T(-160,50,40,'1 olhada por SEMANA',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
