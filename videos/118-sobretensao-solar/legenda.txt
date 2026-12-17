@@ -1,0 +1,4 @@
+Inversor desligando justo no sol forte, perto do meio-dia, nem sempre é defeito: ao injetar energia, a tensão no seu padrão sobe, e se a rede da rua já está alta, passa do limite e a norma manda o inversor desligar.
+Exemplo: rede em 228 V + 25 A × 0,4 Ω de cabo ≈ 238 V (ok). Rua em 233 V → 243 V: desliga. Uma hora por dia no pico, num sistema de 5 kW, são ≈ 150 kWh (≈ R$ 135) por mês.
+Veja o alarme no app, confira o cabo, peça a medição sem o inversor e, se a tensão estiver fora da faixa, reclame na distribuidora com protocolo. Valores aproximados.
+#energiasolar #inversor #sobretensao #distribuidora #eletrikhub

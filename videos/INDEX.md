@@ -119,6 +119,10 @@
 | 115 | App do inversor: seu solar gera certo? | 1min28 | `videos/115-app-inversor/video.mp4` |
 | 116 | Cortador de grama elétrico: o perigo é o fio | 1min23 | `videos/116-cortador-grama/video.mp4` |
 | 117 | Câmera de segurança: e se faltar luz? | 1min33 | `videos/117-camera-nobreak/video.mp4` |
+| 118 | Inversor desligando no sol forte: sobretensão | 1min41 | `videos/118-sobretensao-solar/video.mp4` |
+| 119 | Ar-condicionado portátil: vale a pena? | 1min21 | `videos/119-ar-portatil/video.mp4` |
+| 120 | Esteira ergométrica: consumo e tomada | 1min30 | `videos/120-esteira/video.mp4` |
+| 121 | Furar a parede sem acertar o fio | 1min25 | `videos/121-furar-parede/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

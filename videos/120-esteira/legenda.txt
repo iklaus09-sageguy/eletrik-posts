@@ -1,0 +1,4 @@
+A esteira gasta pouco no mês: ~800 W médios, 1 h por dia ≈ 24 kWh ≈ R$ 22. O problema é o pico: na partida e na subida pode chegar a ~2.000 W, ≈ 16 A em 127 V — acima da tomada de 10 A.
+Use tomada de 20 A (ou circuito próprio, se o manual pedir), nada de benjamim nem extensão fina, terra ligado, e tire a chave de segurança e o plugue depois do uso. Lona lubrificada evita o motor forçar.
+Valores aproximados.
+#esteira #tomada20a #consumodeenergia #segurancaeletrica #eletrikhub
