@@ -1,0 +1,31 @@
+/* EletriK - Inversor desligando por sobretensão */
+const invS = (off=false) => `<rect x="-70" y="-90" width="140" height="180" rx="12" fill="#E8ECF5" class="ol"/><rect x="-45" y="-65" width="90" height="45" rx="6" fill="#1E2433"/><circle cx="0" cy="30" r="14" fill="${off?'#E0301E':'#22A55A'}"/>`;
+const sunS = () => `<circle r="40" fill="#FFC21A" class="ol"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0,-55 V-75" stroke="#FFC21A" stroke-width="8" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}`;
+const houseS = (pv=true) => `<path d="M-60,0 L0,-50 L60,0 Z" fill="${pv?K.blue:K.orange}" class="ol" style="stroke-width:4"/><rect x="-48" y="0" width="96" height="60" fill="#fff" class="ol" style="stroke-width:4"/>`;
+const gauge = (v='243 V',c='#E0301E') => `<path d="M-80,20 A80,80 0 0 1 80,20" stroke="#E8ECF5" stroke-width="22" fill="none"/><path d="M40,-49 A80,80 0 0 1 80,20" stroke="#E0301E" stroke-width="22" fill="none"/><path d="M0,20 L55,-35" stroke="${K.navy}" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="20" r="10" fill="${K.navy}"/>${T(0,80,40,v,{c:'r9',fill:c})}`;
+const IT=[['alarme de SOBRETENSÃO no app',`<g transform="scale(.3)">${invS(true)}</g>`],['cabo GROSSO do inversor ao padrão',T(0,10,26,'mm²',{c:'r9',fill:K.blue})],['eletricista MEDE a tensão sem o inversor',`<g transform="scale(.3)">${gauge('','#fff')}</g>`],['fora da faixa? RECLAME na distribuidora',`<g transform="scale(.45)">${alertIcon()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'INVERSOR DESLIGA') + T(540,495,84,'NO SOL FORTE?') +
+    T(540,640,100,'É A REDE!',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-100,0) scale(1.2)">${invS(true)}</g><g transform="translate(120,-100) scale(.9)">${sunS()}</g><g transform="translate(110,100) scale(.8)">${gauge()}</g>`)}</g>` + kikoCover() + coverBanner('SOBRETENSÃO'),
+  titles: [[0,2,'É defeito?','defeito'],[3,4,'Mas atenção!','atenção'],[5,5,'A norma manda','norma'],[6,6,'Fica até o final!','final'],[7,7,'Meio-dia na rua','Meio-dia'],
+    [8,11,'A conta','conta'],[12,16,'4 passos','passos'],[17,17,'Não mexa no limite','limite'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[11,11],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-60,30) scale(1.3)">${invS(true)}</g><g transform="translate(110,-60) scale(.8)">${sunS()}</g><g transform="translate(160,-130) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Desligou no sol?','É defeito, troca!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('sb', box(880,460,'a tensão sobe',`<g transform="translate(-270,0)">${invS()}</g><path d="M-190,0 H-60" stroke="${K.orange}" stroke-width="10"/><path d="M-80,-15 L-55,0 L-80,15" fill="${K.orange}"/><g transform="translate(20,20) scale(.9)">${houseS()}</g>${T(250,-40,40,'injetou:',{c:'r9',fill:K.navy})}${T(250,30,56,'V ↑',{c:'r9',fill:'#E0301E'})}${T(0,170,34,'rede já alta? passa do LIMITE',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('nm', box(440,440,'a norma manda',`<g transform="translate(0,-20) scale(.9)">${invS(true)}</g>${T(0,120,34,'DESLIGAR',{c:'r9',fill:'#E0301E'})}${T(0,165,30,'é proteção, não defeito',{c:'r9',fill:K.navy})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','Por que sobe',T(0,70,56,'V ↑',{c:'r9',fill:'#E0301E'})],['2','Quanto custa',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['3','O que fazer',`<g transform="translate(0,40) scale(.6)">${alertIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('md', box(880,460,'meio-dia na rua',`<g transform="translate(0,-120) scale(.8)">${sunS()}</g>${[-300,-150,0,150,300].map(x=>`<g transform="translate(${x},40) scale(.9)">${houseS()}</g>`).join('')}<path d="M-380,30 H380" stroke="${K.navy}" stroke-width="4"/>${T(0,170,36,'todo mundo INJETA, ninguém consome',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,40,'rede 228 V; inversor 25 A × cabo 0,4 Ω')}`+sub('c1',0,0,`${T(0,-95,46,'+10 V → 238 V: passa',{c:'r9',fill:'#22A55A'})}`)+sub('c2',0,0,`${T(0,-15,46,'rua em 233 V → 243 V: DESLIGA',{c:'r9',fill:'#E0301E'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,120,40,'1 h/dia no pico (5 kW)',{c:'r9',fill:K.navy})}${T(0,180,46,'≈ 150 kWh ≈ R$ 135/mês',{c:'r9',fill:K.orange})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('lm', box(880,460,'não mexa no limite',`<g transform="translate(-250,0) scale(1.2)">${invS()}</g><g transform="translate(-140,-110) scale(.7)">${alertIcon()}</g>${T(160,-40,44,'NUNCA mude',{c:'r9',fill:'#E0301E'})}${T(160,30,36,'o limite de tensão',{c:'r9',fill:K.navy})}${T(160,80,36,'por conta própria',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'caiu no sol forte?')}${T(0,10,64,'MEÇA A TENSÃO',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(18), out:s(19)});
+    el('resumo', box(880,460,null,`<g transform="translate(-260,-10) scale(.9)">${gauge()}</g>${T(-120,-30,40,'não é defeito:',{a:'start',c:'r9',fill:K.navy})}${T(-120,50,40,'é a REDE ALTA',{a:'start',c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
