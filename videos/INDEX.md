@@ -123,6 +123,10 @@
 | 119 | Ar-condicionado portátil: vale a pena? | 1min21 | `videos/119-ar-portatil/video.mp4` |
 | 120 | Esteira ergométrica: consumo e tomada | 1min30 | `videos/120-esteira/video.mp4` |
 | 121 | Furar a parede sem acertar o fio | 1min25 | `videos/121-furar-parede/video.mp4` |
+| 122 | Solar no prédio dá certo? | 1min29 | `videos/122-solar-condominio/video.mp4` |
+| 123 | Qual disjuntor é qual? | 1min22 | `videos/123-quadro-etiqueta/video.mp4` |
+| 124 | Gás ou elétrica: qual é mais barato? | 1min34 | `videos/124-gas-ou-eletrica/video.mp4` |
+| 125 | Coifa gasta muito? | 1min28 | `videos/125-coifa/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
