@@ -127,6 +127,10 @@
 | 123 | Qual disjuntor é qual? | 1min22 | `videos/123-quadro-etiqueta/video.mp4` |
 | 124 | Gás ou elétrica: qual é mais barato? | 1min34 | `videos/124-gas-ou-eletrica/video.mp4` |
 | 125 | Coifa gasta muito? | 1min28 | `videos/125-coifa/video.mp4` |
+| 126 | Placa solar pesa demais pro telhado? | 1min34 | `videos/126-solar-telhado/video.mp4` |
+| 127 | Fogão automático gasta luz? | 1min33 | `videos/127-fogao-acendimento/video.mp4` |
+| 128 | Exaustor de banheiro: ligação e consumo | 1min18 | `videos/128-exaustor-banheiro/video.mp4` |
+| 129 | Ar-condicionado desligando sozinho? | 1min36 | `videos/129-ar-desliga/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
