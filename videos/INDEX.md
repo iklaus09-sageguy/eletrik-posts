@@ -131,6 +131,10 @@
 | 127 | Fogão automático gasta luz? | 1min33 | `videos/127-fogao-acendimento/video.mp4` |
 | 128 | Exaustor de banheiro: ligação e consumo | 1min18 | `videos/128-exaustor-banheiro/video.mp4` |
 | 129 | Ar-condicionado desligando sozinho? | 1min36 | `videos/129-ar-desliga/video.mp4` |
+| 130 | Solar instalado: já pode ligar? | 1min21 | `videos/130-solar-homologa/video.mp4` |
+| 131 | Pressurizador gasta muito? | 1min25 | `videos/131-pressurizador/video.mp4` |
+| 132 | Climatizador funciona? | 1min28 | `videos/132-climatizador/video.mp4` |
+| 133 | Toalheiro ligado direto: quanto custa? | 1min20 | `videos/133-toalheiro/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
