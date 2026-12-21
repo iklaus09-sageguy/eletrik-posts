@@ -135,6 +135,10 @@
 | 131 | Pressurizador gasta muito? | 1min25 | `videos/131-pressurizador/video.mp4` |
 | 132 | Climatizador funciona? | 1min28 | `videos/132-climatizador/video.mp4` |
 | 133 | Toalheiro ligado direto: quanto custa? | 1min20 | `videos/133-toalheiro/video.mp4` |
+| 134 | Mora de aluguel: dá pra ter solar? | 1min25 | `videos/134-solar-aluguel/video.mp4` |
+| 135 | Adega pequena gasta pouco? | 1min25 | `videos/135-frigobar-adega/video.mp4` |
+| 136 | Mata-mosquito elétrico gasta muito? | 1min28 | `videos/136-mata-mosquito/video.mp4` |
+| 137 | Persiana elétrica gasta muito? | 1min30 | `videos/137-persiana/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
