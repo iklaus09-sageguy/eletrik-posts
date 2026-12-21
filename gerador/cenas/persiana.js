@@ -1,0 +1,31 @@
+/* EletriK - Persiana elétrica */
+const blindP = (open=0.3) => `<rect x="-110" y="-120" width="220" height="230" rx="6" fill="#BFE3FF" class="ol"/><rect x="-125" y="-140" width="250" height="34" rx="14" fill="#9AA3B5" class="ol"/>${Array.from({length:Math.round(8*(1-open))},(_, i)=>`<rect x="-106" y="${-104+i*26}" width="212" height="22" rx="3" fill="#E8ECF5" stroke="#9AA3B5" stroke-width="3"/>`).join('')}`;
+const swP = () => `<rect x="-45" y="-65" width="90" height="130" rx="12" fill="#fff" class="ol"/><rect x="-26" y="-48" width="52" height="40" rx="6" fill="#E8ECF5" class="ol" style="stroke-width:3"/><path d="M-12,-20 L0,-36 L12,-20 Z" fill="${K.blue}"/><rect x="-26" y="8" width="52" height="40" rx="6" fill="#E8ECF5" class="ol" style="stroke-width:3"/><path d="M-12,20 L0,36 L12,20 Z" fill="${K.blue}"/>`;
+const motorP = () => `<rect x="-130" y="-26" width="260" height="52" rx="26" fill="#C9CED9" class="ol"/><rect x="-60" y="-20" width="120" height="40" rx="12" fill="${K.blue}"/>${T(0,9,22,'MOTOR',{c:'r9',fill:'#fff'})}`;
+const wiresP = () => [['SOBE','#E0301E'],['DESCE','#1B1B1B'],['NEUTRO','#3D8BFF'],['TERRA','#22A55A']].map(([l,c],i)=>`<path d="M0,${-60+i*40} H60" stroke="${c}" stroke-width="10" stroke-linecap="round"/>${T(80,-52+i*40,26,l,{a:'start',c:'r9',fill:K.navy})}`).join('');
+const IT=[['interruptor sobe/desce COM TRAVA',`<g transform="scale(.42)">${swP()}</g>`],['fio TERRA no motor',`<path d="M-24,-14 H24 M-16,0 H16 M-8,14 H8 M0,-14 V-30" stroke="#22A55A" stroke-width="6" stroke-linecap="round"/>`],['FIM DE CURSO regulado',T(0,12,30,'⇕',{c:'r9',fill:K.blue})],['caminho LIVRE, sem obstáculo',T(0,12,30,'✓',{c:'r9',fill:'#22A55A'})]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'PERSIANA ELÉTRICA') + T(540,495,84,'GASTA MUITO?') +
+    T(540,640,100,'< R$ 1/MÊS',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-60,10) scale(1.2)">${blindP(.3)}</g><g transform="translate(160,40) scale(.9)">${swP()}</g>`)}</g>` + kikoCover() + coverBanner('PERSIANA'),
+  titles: [[0,2,'Gasta uma fortuna?','fortuna'],[3,4,'Mas atenção!','atenção'],[5,5,'A ligação','ligação'],[6,6,'Fica até o final!','final'],[7,7,'Por dentro','dentro'],
+    [8,11,'A conta','conta'],[12,16,'4 cuidados','cuidados'],[17,17,'Parou sozinha?','sozinha'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-20,30) scale(1.1)">${blindP(.3)}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Persiana com motor','gasta uma fortuna!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('mt', box(880,460,'o motor quase não liga',`<g transform="translate(-260,10) scale(.95)">${blindP(.5)}</g>${T(150,-50,40,'~30 SEGUNDOS',{c:'r9',fill:K.blue})}${T(150,10,36,'quando sobe ou desce',{c:'r9',fill:K.navy})}${T(150,80,40,'o resto: PARADO',{c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('lg', box(440,440,'a ligação',`<g transform="translate(0,-60) scale(.9)">${swP()}</g>${T(0,80,32,'nunca SOBE e DESCE',{c:'r9',fill:'#E0301E'})}${T(0,130,32,'ao mesmo tempo',{c:'r9',fill:K.navy})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','A conta',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['2','A ligação',`<g transform="translate(0,55) scale(.45)">${swP()}</g>`],['3','Por que para',`<g transform="translate(0,60) scale(.45)">${thermoIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('pd', box(880,460,'por dentro',`<g transform="translate(-180,-110)">${motorP()}</g>${T(-180,-40,30,'dentro do tubo',{c:'r9',fill:K.navy})}<g transform="translate(60,40)">${wiresP()}</g>`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,40,'motor 120 W × 30 s × 4 vezes = 2 min/dia')}`+sub('c1',0,0,`${T(0,-95,46,'≈ 0,12 kWh ≈ R$ 0,10/mês',{c:'r9',fill:'#22A55A'})}`)+sub('c2',0,0,`${T(0,-15,42,'receptor ~1 W o mês todo ≈ R$ 0,70',{c:'r9',fill:K.navy})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,125,44,'STAND-BY > motor',{c:'r9',fill:K.orange})}${T(0,190,52,'tudo: < R$ 1/mês',{c:'r9',fill:'#22A55A'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('pt', box(880,460,'parou sozinha?',`<g transform="translate(-280,0) scale(.85)">${blindP(.6)}</g><g transform="translate(-110,10) scale(.9)">${thermoIcon()}</g>${T(180,-50,36,'subiu e desceu VÁRIAS',{c:'r9',fill:K.navy})}${T(180,10,38,'PROTEÇÃO térmica',{c:'r9',fill:K.orange})}${T(180,80,40,'espere ~15 min',{c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'o motor gasta CENTAVOS',{c:'r9',fill:'#22A55A'})}${T(0,10,52,'CUIDE DA LIGAÇÃO',{c:'r9',fill:K.blue})}`+sub('rr',0,120,pill(460,80,'trava, terra, fim de curso',K.orange,'#fff',32))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-290,10) scale(.8)">${blindP(.3)}</g>${T(-150,-60,38,'< R$ 1/mês',{a:'start',c:'r9',fill:'#22A55A'})}${T(-150,0,38,'interruptor com TRAVA',{a:'start',c:'r9',fill:K.blue})}${T(-150,60,38,'e fio TERRA',{a:'start',c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});

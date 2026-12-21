@@ -1,0 +1,32 @@
+/* EletriK - Frigobar e adega */
+const fridgeM = () => `<rect x="-70" y="-100" width="140" height="200" rx="14" fill="#fff" class="ol"/><path d="M-70,-30 H70" stroke="${K.navy}" stroke-width="6"/><rect x="45" y="-80" width="10" height="36" rx="5" fill="#9AA3B5"/><rect x="45" y="-10" width="10" height="50" rx="5" fill="#9AA3B5"/>`;
+const wineM = () => `<rect x="-70" y="-100" width="140" height="200" rx="14" fill="#3A4152" class="ol"/><rect x="-55" y="-85" width="110" height="170" rx="8" fill="#7A8AA8" opacity=".6"/>${[-60,-10,40].map(y=>[-25,25].map(x=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="10" fill="#7A1F2B"/>`).join('')).join('')}`;
+const heatM = () => [-30,0,30].map(x=>`<path d="M${x},30 q-12,-18 0,-36 q12,-18 0,-36" stroke="#FF6A13" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('');
+const cabM = () => `<rect x="-110" y="-130" width="220" height="260" rx="8" fill="#B07A45" class="ol"/><rect x="-90" y="-110" width="180" height="220" rx="6" fill="#8A5A2B"/>`;
+const sunM = () => `<circle r="30" fill="#FFC21A" class="ol" style="stroke-width:4"/>${[0,60,120,180,240,300].map(a=>`<path d="M0,-42 V-56" stroke="#FFC21A" stroke-width="7" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}`;
+const IT=[['espaço pra VENTILAR (manual)',T(0,12,30,'↔',{c:'r9',fill:K.blue})],['longe do SOL e do FORNO',`<g transform="scale(.5)">${sunM()}</g>`],['tomada PRÓPRIA, sem benjamim',`<g transform="scale(.45)">${plugIcon()}</g>`],['teste do PAPEL na borracha',`<rect x="-20" y="-26" width="40" height="52" rx="4" fill="#fff" class="ol" style="stroke-width:4"/>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'ADEGA PEQUENA') + T(540,495,84,'GASTA POUCO?') +
+    T(540,640,100,'2× O FRIGOBAR',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-100,0)">${fridgeM()}</g><g transform="translate(100,0)">${wineM()}</g>`)}</g>` + kikoCover() + coverBanner('FRIGOBAR E ADEGA'),
+  titles: [[0,2,'Não gasta nada?','nada'],[3,4,'Mas atenção!','atenção'],[5,5,'Embutido fechado','fechado'],[6,6,'Fica até o final!','final'],[7,7,'Pra onde vai o calor','calor'],
+    [8,11,'A conta','conta'],[12,16,'4 cuidados','cuidados'],[17,17,'Motor superaquece','superaquece'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-20,20)">${wineM()}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Adega é pequena,','não gasta nada!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('te', box(880,460,'adega termoelétrica',`<g transform="translate(-260,0)">${wineM()}</g>${T(150,-50,40,'SEM compressor',{c:'r9',fill:K.navy})}${T(150,10,36,'menos eficiente',{c:'r9',fill:K.blue})}${T(150,80,40,'liga QUASE SEMPRE',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('em', box(440,440,'embutido fechado',`<g transform="translate(0,-40) scale(.6)">${cabM()}<g transform="scale(.8)">${fridgeM()}</g></g><g transform="translate(0,-130) scale(.7)">${heatM()}</g>${T(0,90,36,'trabalha DOBRADO',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','A conta',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['2','Onde instalar',`<g transform="translate(0,55) scale(.35)">${fridgeM()}</g>`],['3','Cuidados',`<g transform="translate(0,35) scale(.5)">${plugIcon()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('cl', box(880,460,'pra onde vai o calor',`<g transform="translate(-250,20)">${fridgeM()}</g><g transform="translate(-140,-20) rotate(90) scale(.8)">${heatM()}</g>${T(170,-50,36,'tira o calor de DENTRO',{c:'r9',fill:K.blue})}${T(170,10,38,'e solta ATRÁS',{c:'r9',fill:K.orange})}${T(170,80,36,'sem ar: liga MAIS',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,36,'frigobar selo A: ~20 kWh ≈ R$ 18/mês')}`+sub('c1',0,0,`${T(0,-95,40,'adega termo: ~70 W, ligada 70%',{c:'r9',fill:K.navy})}`)+sub('c2',0,0,`${T(0,-15,52,'≈ 35 kWh ≈ R$ 32/mês',{c:'r9',fill:'#E0301E'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,125,44,'adega pequena:',{c:'r9',fill:K.navy})}${T(0,190,56,'quase o DOBRO',{c:'r9',fill:'#E0301E'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('sq', box(880,460,'móvel sem ventilação',`<g transform="translate(-250,20) scale(.85)">${cabM()}<g transform="scale(.8)">${fridgeM()}</g></g><g transform="translate(-250,-95) scale(.5)">${heatM()}</g>${T(160,-50,40,'SUPERAQUECE',{c:'r9',fill:'#E0301E'})}${T(160,10,38,'gasta mais',{c:'r9',fill:K.navy})}${T(160,80,40,'e pode QUEIMAR',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'pequeno ≠ ECONÔMICO',{c:'r9',fill:'#E0301E'})}${T(0,10,52,'DEIXE RESPIRAR',{c:'r9',fill:K.blue})}`+sub('rr',0,120,pill(380,80,'e veja o selo',K.orange,'#fff',36))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-300,0) scale(.8)">${fridgeM()}</g><g transform="translate(-180,0) scale(.8)">${wineM()}</g>${T(-90,-60,38,'frigobar ~R$ 18',{a:'start',c:'r9',fill:'#22A55A'})}${T(-90,0,38,'adega até ~R$ 32',{a:'start',c:'r9',fill:'#E0301E'})}${T(-90,60,38,'espaço pra VENTILAR',{a:'start',c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});

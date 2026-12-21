@@ -1,0 +1,33 @@
+/* EletriK - Solar em casa alugada */
+const xlA = y => -140-(y+70)*60/130;
+const houseA = (pv=true) => `<rect x="-160" y="50" width="320" height="130" fill="#FBF8F1" class="ol"/><rect x="-30" y="100" width="60" height="80" fill="${K.navy}"/><path d="M-200,60 L-140,-70 H140 L200,60 Z" fill="#C8553D" class="ol"/>${[-35,0,30].map(y=>`<path d="M${xlA(y)},${y} H${-xlA(y)}" stroke="#9E3F2B" stroke-width="4"/>`).join('')}${pv?[-90,0,90].map(x=>`<rect x="${x-40}" y="-58" width="80" height="96" rx="4" fill="${K.blue}" stroke="${K.navy}" stroke-width="4"/><path d="M${x},-58 V38 M${x-40},-10 H${x+40}" stroke="#7FA2FF" stroke-width="3"/>`).join(''):''}`;
+const keyA = () => `<circle cx="-40" cy="0" r="32" fill="none" stroke="#FFC21A" stroke-width="16"/><path d="M-8,0 H70 M45,0 V22 M65,0 V18" stroke="#FFC21A" stroke-width="14" stroke-linecap="round"/>`;
+const docA = (sig=true) => `<rect x="-55" y="-70" width="110" height="140" rx="8" fill="#fff" class="ol"/>${[-40,-15,10].map(y=>`<path d="M-35,${y} H35" stroke="#C9CED9" stroke-width="7" stroke-linecap="round"/>`).join('')}${sig?`<path d="M-35,45 q12,-20 22,0 q10,18 20,-4 q8,-14 28,2" stroke="${K.blue}" stroke-width="6" fill="none" stroke-linecap="round"/>`:''}`;
+const boxA = () => `<rect x="-70" y="-50" width="140" height="100" rx="6" fill="#D9A866" class="ol"/><path d="M-70,-20 H70 M0,-50 V-20" stroke="#B07A45" stroke-width="6"/>`;
+const meterA = () => `<rect x="-60" y="-80" width="120" height="160" rx="12" fill="#fff" class="ol"/><rect x="-42" y="-60" width="84" height="38" rx="6" fill="${K.navy}"/>${T(0,-33,20,'kWh',{c:'r9',fill:'#7FFFB0'})}<circle cx="0" cy="30" r="24" fill="#E8ECF5" class="ol" style="stroke-width:4"/>`;
+const IT=[['AUTORIZAÇÃO do dono, por escrito',`<g transform="scale(.4)">${docA()}</g>`],['conta de luz no SEU nome',`<g transform="scale(.32)">${meterA()}</g>`],['contrato LONGO ou ACORDO',`<g transform="scale(.45)">${keyA()}</g>`],['na SAÍDA: fica, sai ou ele compra',`<g transform="scale(.4)">${boxA()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'MORA DE ALUGUEL?') + T(540,495,84,'E O SOLAR?') +
+    T(540,640,100,'DÁ, COM ACORDO',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-20,-10) scale(.9)">${houseA()}</g><g transform="translate(150,150) scale(.6)">${keyA()}</g>`)}</g>` + kikoCover() + coverBanner('SOLAR NO ALUGUEL'),
+  titles: [[0,2,'Esquece o solar?','solar'],[3,4,'Mas atenção!','atenção'],[5,5,'Telhado de quem?','quem'],[6,6,'Fica até o final!','final'],[7,7,'E se mudar?','mudar'],
+    [8,11,'A conta','conta'],[12,16,'4 passos','passos'],[17,17,'Sem autorização?','autorização'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-10,10) scale(.95)">${houseA()}</g><g transform="translate(170,-140) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Mora de aluguel?','Esquece o solar!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('ds', box(880,460,'dá, sim',`<g transform="translate(-260,0) scale(1.2)">${docA()}</g>${T(130,-50,40,'acordo com o DONO',{c:'r9',fill:K.blue})}${T(130,10,40,'por escrito',{c:'r9',fill:K.navy})}${T(130,80,38,'e TEMPO pra pagar',{c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('tq', box(440,440,'telhado de quem?',`<g transform="translate(0,-70) scale(.5)">${houseA()}</g>${T(0,90,34,'o telhado é DELE',{c:'r9',fill:'#E0301E'})}${T(0,140,30,'economia no IMÓVEL',{c:'r9',fill:K.navy})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','A conta',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['2','Os acordos',`<g transform="translate(0,55) scale(.45)">${docA()}</g>`],['3','A mudança',`<g transform="translate(0,60) scale(.5)">${boxA()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('mu', box(880,460,'e se você mudar?',`<g transform="translate(-280,0)">${meterA()}</g><g transform="translate(-110,40) scale(.9)">${boxA()}</g>${T(180,-50,36,'ligado ao MEDIDOR',{c:'r9',fill:K.navy})}${T(180,10,40,'a geração FICA',{c:'r9',fill:'#E0301E'})}${T(180,80,32,'a não ser que leve',{c:'r9',fill:K.blue})}${T(180,125,32,'as placas',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,44,'3 kWp ≈ R$ 12 mil')}`+sub('c1',0,0,`${T(0,-95,44,'~R$ 300/mês → paga em ~40 meses',{c:'r9',fill:'#22A55A'})}`)+sub('c2',0,0,`${T(0,-15,44,'contrato de 30 meses? sai ANTES',{c:'r9',fill:'#E0301E'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,125,44,'tirar e reinstalar: ~R$ 2 a 3 mil',{c:'r9',fill:K.navy})}${T(0,185,40,'+ nova APROVAÇÃO',{c:'r9',fill:K.blue})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('sa', box(880,460,'furou sem autorização?',`<g transform="translate(-240,0) scale(.75)">${houseA(false)}<g transform="translate(0,-10)">${dropIcon()}</g></g>${T(160,-50,40,'goteira ou dano',{c:'r9',fill:K.navy})}${T(160,15,44,'é SUA',{c:'r9',fill:'#E0301E'})}${T(160,80,34,'responsabilidade',{c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'primeiro o ACORDO',{c:'r9',fill:K.blue})}${T(0,10,52,'DEPOIS A PLACA',{c:'r9',fill:'#22A55A'})}`+sub('rr',0,120,pill(380,80,'por escrito',K.orange,'#fff',36))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-280,0) scale(1.1)">${docA()}</g>${T(-160,-60,38,'contrato LONGO',{a:'start',c:'r9',fill:'#22A55A'})}${T(-160,0,38,'acordo com o dono',{a:'start',c:'r9',fill:K.blue})}${T(-160,60,38,'saída COMBINADA',{a:'start',c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
