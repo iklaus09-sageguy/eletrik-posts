@@ -1,0 +1,5 @@
+A bomba da piscina não precisa ficar ligada o dia inteiro: basta o volume passar pelo filtro 1 vez por dia (2 no calor). Horas = volume ÷ vazão da bomba.
+Exemplo: 30 m³ ÷ 6 m³/h = 5 h. Uma bomba de ~500 W cai de ≈ R$ 324 para ≈ R$ 68 por mês. Circuito exclusivo com DR e aterramento, luz da piscina em 12 V.
+Conteúdo informativo.
+
+#piscina #bombadepiscina #economiadeenergia #segurancaeletrica #manutencao #eletrikhub

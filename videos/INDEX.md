@@ -139,6 +139,10 @@
 | 135 | Adega pequena gasta pouco? | 1min25 | `videos/135-frigobar-adega/video.mp4` |
 | 136 | Mata-mosquito elétrico gasta muito? | 1min28 | `videos/136-mata-mosquito/video.mp4` |
 | 137 | Persiana elétrica gasta muito? | 1min30 | `videos/137-persiana/video.mp4` |
+| 138 | Inversor solar com barulho: é normal? | 1min29 | `videos/138-inversor-barulho/video.mp4` |
+| 139 | Tanquinho dando choquinho? | 1min25 | `videos/139-tanquinho/video.mp4` |
+| 140 | Caixa de som de 1.000 W gasta muito? | 1min29 | `videos/140-caixa-som/video.mp4` |
+| 141 | Bomba da piscina: quantas horas ligar? | 1min29 | `videos/141-piscina-bomba/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

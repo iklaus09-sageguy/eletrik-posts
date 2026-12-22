@@ -1,0 +1,4 @@
+O "1.000 W PMPO" da caixa de som é potência de pico de marketing; o consumo real está na etiqueta (ex.: 0,5 A × 127 V ≈ 60 W, cerca de R$ 5/mês com 3 h por dia).
+Home theater antigo em stand-by (~10 W, 21 h por dia) pode gastar mais que tocando. Use filtro de linha com chave e deixe o amplificador ventilado.
+
+#caixadesom #hometheater #standby #economiadeenergia #contadeluz #eletrikhub
