@@ -1,0 +1,31 @@
+/* EletriK - Notebook sempre na tomada */
+const nbN = () => `<path d="M-110,-90 H110 V40 H-110 Z" fill="#3A4152" class="ol"/><rect x="-96" y="-78" width="192" height="106" rx="4" fill="#7FB8FF"/><path d="M-140,40 H140 L120,70 H-120 Z" fill="#C9CED9" class="ol"/><rect x="-30" y="48" width="60" height="12" rx="4" fill="#9AA3B5"/>`;
+const batN = (lvl=1, col='#22A55A') => `<rect x="-60" y="-30" width="120" height="60" rx="10" fill="#fff" class="ol"/><rect x="60" y="-12" width="12" height="24" rx="3" fill="${K.navy}"/><rect x="-50" y="-20" width="${100*lvl}" height="40" rx="5" fill="${col}"/>`;
+const heatN = () => [-30,0,30].map(x=>`<path d="M${x},30 q-12,-18 0,-36 q12,-18 0,-36" stroke="#FF6A13" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('');
+const bedN = () => `<rect x="-150" y="20" width="300" height="60" rx="20" fill="#B49BFF" class="ol"/><rect x="-150" y="-10" width="80" height="40" rx="14" fill="#fff" class="ol" style="stroke-width:4"/>`;
+const IT=[['LIMITE de carga em 80%',`<g transform="scale(.35)">${batN(.8)}</g>`],['superfície DURA, ar livre',`<rect x="-34" y="-8" width="68" height="16" rx="3" fill="#B07A45" class="ol" style="stroke-width:4"/>`],['carregador ORIGINAL ou certificado',`<g transform="scale(.45)">${plugIcon()}</g>`],['guardar com ~50%',`<g transform="scale(.35)">${batN(.5,'#FFC21A')}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'NOTEBOOK NA TOMADA') + T(540,495,84,'VICIA A BATERIA?') +
+    T(540,640,100,'LÍTIO NÃO VICIA',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(0,-20) scale(1.2)">${nbN()}</g><g transform="translate(0,150) scale(.8)">${batN(1)}</g>`)}</g>` + kikoCover() + coverBanner('NOTEBOOK'),
+  titles: [[0,2,'Vicia a bateria?','bateria'],[3,4,'Mas atenção!','atenção'],[5,5,'Na cama ou no colo','cama'],[6,6,'Fica até o final!','final'],[7,7,'O desgaste do lítio','lítio'],
+    [8,11,'A conta','conta'],[12,16,'4 dicas','dicas'],[17,17,'Bateria estufada','estufada'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-20,20) scale(1.2)">${nbN()}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Notebook na tomada','vicia a bateria!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('vc', box(880,460,'lítio não vicia',`<g transform="translate(-260,-20) scale(1.3)">${batN(1)}</g>${T(-260,90,28,'vício: bateria ANTIGA',{c:'r9',fill:K.navy})}${T(170,-50,38,'o lítio sofre com',{c:'r9',fill:K.navy})}${T(170,15,44,'CALOR',{c:'r9',fill:'#E0301E'})}${T(170,80,38,'e 100% sempre',{c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('cm', box(440,440,'na cama ou no colo',`<g transform="translate(0,-40) scale(.9)">${bedN()}<g transform="translate(20,-40) scale(.6)">${nbN()}</g></g><g transform="translate(20,-130) scale(.6)">${heatN()}</g>${T(0,110,32,'ventilação TAMPADA',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','Quanto gasta',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['2','O que estraga',`<g transform="translate(0,80) scale(.6)">${heatN()}</g>`],['3','Como durar',`<g transform="translate(0,60) scale(.4)">${batN(.8)}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('dg', box(880,460,'o desgaste do lítio',`${[[1,'#22A55A','nova'],[.8,'#FFC21A','2 anos'],[.6,'#FF6A13','quente e 100%']].map(([l,c,t],i)=>sub('b'+i,[-280,0,280][i],0,`<g transform="translate(0,-30)">${batN(l,c)}</g>${T(0,60,30,t,{c:'r9',fill:K.navy})}`)).join('')}${T(0,150,34,'desgasta mais QUENTE e CHEIO',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(7), out:s(8), subs:[['b0',s(7,.1)],['b1',s(7,.35)],['b2',s(7,.6)]]});
+    el('ct', box(880,500,null,`${T(0,-170,44,'notebook ≈ 45 W')}`+sub('c1',0,0,`${T(0,-95,46,'8 h × 22 dias ≈ 8 kWh',{c:'r9',fill:K.blue})}`)+sub('c2',0,0,`${T(0,-15,48,'≈ R$ 7/mês',{c:'r9',fill:'#22A55A'})}${T(0,30,30,'carregador sozinho: < 1 W',{c:'r9',fill:K.navy})}`)+sub('c3',0,0,`<rect x="-400" y="60" width="800" height="4" fill="#E8ECF5"/>${T(0,130,44,'energia BARATA',{c:'r9',fill:'#22A55A'})}${T(0,190,40,'caro é TROCAR a bateria',{c:'r9',fill:'#E0301E'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('es', box(880,460,'bateria estufada',`<g transform="translate(-250,10) scale(1.1)"><path d="M-110,-90 H110 V40 H-110 Z" fill="#3A4152" class="ol"/><path d="M-140,40 Q0,0 140,40 L120,70 H-120 Z" fill="#C9CED9" class="ol"/></g>${T(170,-60,36,'touchpad LEVANTANDO',{c:'r9',fill:K.navy})}${T(170,0,36,'para de usar e carregar',{c:'r9',fill:K.blue})}${T(170,70,44,'risco de FOGO',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'lítio não VICIA',{c:'r9',fill:'#22A55A'})}${T(0,10,50,'O INIMIGO É O CALOR',{c:'r9',fill:'#E0301E'})}`+sub('rr',0,120,pill(400,80,'e 100% o tempo todo',K.orange,'#fff',34))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-270,0) scale(.85)">${nbN()}</g>${T(-110,-60,38,'~R$ 7/mês',{a:'start',c:'r9',fill:'#22A55A'})}${T(-110,0,38,'limite de 80%',{a:'start',c:'r9',fill:K.blue})}${T(-110,60,38,'ventilação LIVRE',{a:'start',c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});

@@ -1,0 +1,31 @@
+/* EletriK - Ar no modo desumidificar */
+const splitY = () => `<rect x="-150" y="-50" width="300" height="100" rx="24" fill="#fff" class="ol"/><path d="M-120,25 H120" stroke="#C9CED9" stroke-width="6"/><g transform="translate(110,-15) scale(.22)">${dropIcon()}</g>`;
+const airY = () => [-60,0,60].map(x=>`<path d="M${x},60 q10,20 0,40" stroke="#7FC8FF" stroke-width="6" fill="none"/>`).join('');
+const drainY = () => `<path d="M140,20 H170 V140" stroke="#9AA3B5" stroke-width="12" fill="none"/>${[0,1].map(i=>`<g transform="translate(170,${165+i*35}) scale(.18)">${dropIcon()}</g>`).join('')}`;
+const remY = () => `<rect x="-36" y="-70" width="72" height="140" rx="14" fill="#fff" class="ol"/><rect x="-24" y="-56" width="48" height="36" rx="5" fill="${K.navy}"/><g transform="translate(0,-38) scale(.2)"><path d="M0,-60 Q45,0 40,25 Q35,60 0,60 Q-35,60 -40,25 Q-45,0 0,-60 Z" fill="#7FC8FF"/></g>${[0,24,48].map(y=>`<circle cx="-12" cy="${y}" r="6" fill="#9AA3B5"/><circle cx="12" cy="${y}" r="6" fill="#9AA3B5"/>`).join('')}`;
+const IT=[['dia de CHUVA, abafado',`<g transform="scale(.35)">${dropIcon()}</g>`],['portas e janelas FECHADAS',`<rect x="-24" y="-30" width="48" height="60" rx="4" fill="#BFE3FF" class="ol" style="stroke-width:4"/>`],['DRENO livre: sai mais água',`<path d="M-20,-20 H10 V24" stroke="#9AA3B5" stroke-width="10" fill="none"/>`],['filtro LIMPO, 15 a 30 dias',`<rect x="-30" y="-20" width="60" height="40" rx="4" fill="#C9CED9" class="ol" style="stroke-width:4"/>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'MODO GOTINHA') + T(540,495,84,'GASTA QUASE NADA?') +
+    T(540,640,100,'~30% MENOS',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-60,-40) scale(.9)">${splitY()}${airY()}</g><g transform="translate(150,80) scale(.9)">${remY()}</g>`)}</g>` + kikoCover() + coverBanner('AR-CONDICIONADO'),
+  titles: [[0,2,'Gasta quase nada?','nada'],[3,4,'Mas atenção!','atenção'],[5,5,'Esfria pouco','pouco'],[6,6,'Fica até o final!','final'],[7,7,'Como funciona','funciona'],
+    [8,11,'A conta','conta'],[12,16,'4 dicas','dicas'],[17,17,'Dreno entupido','entupido'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-20,-20) scale(1.1)">${splitY()}${airY()}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Modo gotinha','gasta quase nada!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('cp', box(880,460,'o compressor continua',`<g transform="translate(-240,-30) scale(.9)">${splitY()}${airY()}</g>${T(170,-50,36,'compressor DEVAGAR',{c:'r9',fill:K.navy})}${T(170,15,40,'gasta UM POUCO menos',{c:'r9',fill:K.blue})}${T(170,80,36,'não QUASE NADA',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('ep', box(440,440,'esfria pouco',`<g transform="translate(0,-60) scale(.9)">${thermoIcon()}</g>${T(0,80,34,'no calor forte:',{c:'r9',fill:K.navy})}${T(0,135,38,'ABAFADO',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','Como funciona',`<g transform="translate(0,60) scale(.4)">${dropIcon()}</g>`],['2','A conta',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['3','Quando usar',`<g transform="translate(0,60) scale(.4)">${remY()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('fn', box(880,460,'como funciona',`<g transform="translate(-280,-50) scale(.8)">${splitY()}${drainY()}</g>${T(170,-50,34,'serpentina CONDENSA',{c:'r9',fill:K.blue})}${T(170,10,34,'a água sai no DRENO',{c:'r9',fill:K.navy})}${T(170,80,34,'ventilador BAIXO',{c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,38,'inverter 12.000 BTU refrigerando ≈ 700 W')}`+sub('c1',0,0,`${T(0,-95,44,'modo gotinha ≈ 500 W (varia)',{c:'r9',fill:K.blue})}`)+sub('c2',0,0,`${T(0,-15,42,'8 h × 30: 168 × 120 kWh ≈ −R$ 40',{c:'r9',fill:'#22A55A'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,125,52,'~30% MENOS',{c:'r9',fill:'#22A55A'})}${T(0,185,38,'só em dia ÚMIDO e ameno',{c:'r9',fill:K.navy})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('dr', box(880,460,'dreno entupido',`<g transform="translate(-280,-60) scale(.8)">${splitY()}</g><g transform="translate(-280,60) scale(.5)">${plugIcon()}</g>${[0,1,2].map(i=>`<g transform="translate(${-250+i*20},${-10+i*25}) scale(.2)">${dropIcon()}</g>`).join('')}${T(170,-50,38,'pinga pela PAREDE',{c:'r9',fill:K.navy})}${T(170,15,38,'água na TOMADA',{c:'r9',fill:'#E0301E'})}${T(170,80,36,'desliga e chama técnico',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'gotinha: UMIDADE',{c:'r9',fill:K.blue})}${T(0,10,52,'CALOR: REFRIGERAR',{c:'r9',fill:'#E0301E'})}`+sub('rr',0,120,pill(380,80,'dreno e filtro',K.orange,'#fff',36))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-270,0) scale(.8)">${splitY()}</g>${T(-90,-60,38,'~30% menos',{a:'start',c:'r9',fill:'#22A55A'})}${T(-90,0,38,'em dia ÚMIDO',{a:'start',c:'r9',fill:K.blue})}${T(-90,60,38,'dreno e FILTRO limpos',{a:'start',c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
