@@ -1,0 +1,5 @@
+Placa bifacial não gera o dobro: a face de trás só recebe luz refletida, o que rende cerca de 5 a 15% a mais com a placa elevada e chão claro (laje branca, brita).
+Exemplo: 10 placas de 550 W (~700 kWh/mês) ganham ~70 kWh, ≈ R$ 60/mês. Colada no telhado escuro, o ganho cai para ~2%. Compare o preço com a placa comum.
+Valores aproximados — peça simulação.
+
+#energiasolar #placasolar #bifacial #energiafotovoltaica #economiadeenergia #eletrikhub

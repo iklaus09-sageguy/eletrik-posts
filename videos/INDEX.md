@@ -143,6 +143,10 @@
 | 139 | Tanquinho dando choquinho? | 1min25 | `videos/139-tanquinho/video.mp4` |
 | 140 | Caixa de som de 1.000 W gasta muito? | 1min29 | `videos/140-caixa-som/video.mp4` |
 | 141 | Bomba da piscina: quantas horas ligar? | 1min29 | `videos/141-piscina-bomba/video.mp4` |
+| 142 | Placa solar bifacial: gera o dobro? | 1min31 | `videos/142-solar-bifacial/video.mp4` |
+| 143 | Notebook sempre na tomada vicia a bateria? | 1min32 | `videos/143-notebook-bateria/video.mp4` |
+| 144 | Impressora gasta muita energia? | 1min29 | `videos/144-impressora/video.mp4` |
+| 145 | Ar no modo gotinha gasta menos? | 1min32 | `videos/145-ar-dry/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
