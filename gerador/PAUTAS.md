@@ -6,7 +6,7 @@ Disjuntor caindo · Tomada derretendo · DR desarmando · Chuveiro queimando res
 
 ## Ideias em aberto
 - Panela elétrica de arroz: consumo e quanto tempo no aquecer
-- Aquário: bomba, filtro e aquecedor
+- Umidificador de ar: consumo e cuidados
 - Fritadeira elétrica de óleo: consumo e tomada
 
 
