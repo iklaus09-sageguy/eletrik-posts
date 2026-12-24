@@ -1,0 +1,30 @@
+/* EletriK - Aspirador e robô */
+const vacA = () => `<rect x="-90" y="-20" width="130" height="80" rx="30" fill="${K.blue}" class="ol"/><circle cx="-60" cy="62" r="14" fill="#3A4152" class="ol"/><circle cx="20" cy="62" r="14" fill="#3A4152" class="ol"/><path d="M40,10 Q90,-10 100,-80 L110,-110" stroke="${K.navy}" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="95" y="-130" width="40" height="22" rx="4" fill="#5A6275" class="ol" style="stroke-width:4"/>`;
+const robA = () => `<ellipse cx="0" cy="10" rx="110" ry="40" fill="#3A4152" class="ol"/><ellipse cx="0" cy="0" rx="110" ry="40" fill="#E8ECF5" class="ol"/><circle cx="0" cy="-5" r="16" fill="${K.blue}"/><circle cx="50" cy="-5" r="6" fill="#22A55A"/>`;
+const filtA = (dirty=false) => `<rect x="-40" y="-50" width="80" height="100" rx="10" fill="${dirty?'#8C7A5B':'#fff'}" class="ol"/>${[-30,-10,10,30].map(y=>`<path d="M-30,${y} H30" stroke="${dirty?'#5E4E36':'#C9CED9'}" stroke-width="5"/>`).join('')}`;
+const IT=[['filtro e reservatório LIMPOS',`<g transform="scale(.35)">${filtA()}</g>`],['ÁGUA só com modelo pó e água',`<g transform="scale(.3)">${dropIcon()}</g>`],['base do robô longe de MOLHADO',`<g transform="scale(.25)">${robA()}</g>`],['não puxa pelo FIO',`<path d="M-26,0 q13,-20 26,0 t26,0" stroke="${K.navy}" stroke-width="6" fill="none"/>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'ASPIRADOR E ROBÔ') + T(540,495,84,'GASTAM MUITO?') +
+    T(540,640,100,'R$ 2 A 4,50/MÊS',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-60,-40) scale(.9)">${vacA()}</g><g transform="translate(60,130) scale(.8)">${robA()}</g>`)}</g>` + kikoCover() + coverBanner('ASPIRADOR'),
+  titles: [[0,2,'Robô gasta muito?','Robô'],[3,4,'Mas atenção!','atenção'],[5,5,'Filtro entupido','entupido'],[6,6,'Fica até o final!','final'],[7,7,'Watts não é sucção','sucção'],
+    [8,11,'A conta','conta'],[12,16,'4 cuidados','cuidados'],[17,17,'Fio rasgado','rasgado'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-10,30) scale(1.2)">${robA()}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Robô o dia todo','na tomada? Gasta!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('cp', box(880,460,'robô × comum',`<g transform="translate(-280,40) scale(.8)">${robA()}</g>${T(-280,-60,40,'~30 W',{c:'r9',fill:'#22A55A'})}<g transform="translate(20,30) scale(.8)">${vacA()}</g>${T(20,-100,40,'1.200 W+',{c:'r9',fill:'#E0301E'})}${T(280,-20,30,'comum fica',{c:'r9',fill:K.navy})}${T(280,20,30,'ligado POUCO',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('ft', box(440,440,'filtro entupido',`<g transform="translate(0,-40) scale(1.1)">${filtA(true)}</g>${T(0,100,32,'suga MENOS',{c:'r9',fill:K.navy})}${T(0,145,32,'motor QUENTE',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','A conta',T(0,70,60,'R$',{c:'r9',fill:K.blue})],['2','O robô',`<g transform="translate(0,60) scale(.35)">${robA()}</g>`],['3','Cuidados',`<g transform="translate(0,55) scale(.4)">${filtA()}</g>`]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('sc', box(880,460,'watts não é sucção',`<g transform="translate(-280,20) scale(.8)">${vacA()}</g>${T(-280,-110,34,'1.200 W',{c:'r9',fill:K.navy})}${T(-20,10,60,'≠',{c:'r9',fill:'#E0301E'})}${T(240,-50,36,'o que conta:',{c:'r9',fill:K.navy})}${T(240,10,36,'MOTOR',{c:'r9',fill:K.blue})}${T(240,60,36,'FILTRO e BOCAL',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,38,'aspirador 1.200 W × 30 min × 8 ≈ 5 kWh')}`+sub('c1',0,0,`${T(0,-95,48,'≈ R$ 4,50/mês',{c:'r9',fill:K.blue})}`)+sub('c2',0,0,`${T(0,-15,40,'robô: recarga + base ≈ 2 kWh < R$ 2',{c:'r9',fill:'#22A55A'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,125,46,'os dois gastam POUCO',{c:'r9',fill:'#22A55A'})}${T(0,185,38,'robô: mais tempo, menos potência',{c:'r9',fill:K.navy})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('fr', box(880,460,'fio rasgado?',`<g transform="translate(-250,0) scale(.9)">${sparkIcon()}</g>${T(170,-50,36,'fio RASGADO ou',{c:'r9',fill:K.navy})}${T(170,10,36,'cheiro de QUEIMADO',{c:'r9',fill:'#E0301E'})}${T(170,80,32,'fita isolante não resolve',{c:'r9',fill:K.blue})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'watts não é SUCÇÃO',{c:'r9',fill:K.navy})}${T(0,10,48,'FILTRO LIMPO VALE MAIS',{c:'r9',fill:'#22A55A'})}`+sub('rr',0,120,pill(380,80,'que motor forte',K.orange,'#fff',36))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-260,20) scale(.75)">${robA()}</g>${T(-90,-60,38,'aspirador ≈ R$ 4,50',{a:'start',c:'r9',fill:K.blue})}${T(-90,0,38,'robô ≈ R$ 2/mês',{a:'start',c:'r9',fill:'#22A55A'})}${T(-90,60,38,'filtro sempre LIMPO',{a:'start',c:'r9',fill:K.navy})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
