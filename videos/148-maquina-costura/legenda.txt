@@ -1,0 +1,5 @@
+Máquina de costura doméstica (~100 W) gasta menos de R$ 2 por mês. A industrial com motor de embreagem gira o tempo todo, mesmo parada: ~400 W, 8 h por dia, cerca de R$ 63 por mês.
+Com motor servo, que só gira ao pisar no pedal, cai para ≈ R$ 13: economia de ~R$ 50 por máquina. Confira a tensão do motor, use tomada com terra e circuito próprio no ateliê.
+Conteúdo informativo.
+
+#maquinadecostura #costura #motorservo #economiadeenergia #segurancaeletrica #eletrikhub

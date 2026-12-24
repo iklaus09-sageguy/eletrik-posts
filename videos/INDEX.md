@@ -147,6 +147,10 @@
 | 143 | Notebook sempre na tomada vicia a bateria? | 1min32 | `videos/143-notebook-bateria/video.mp4` |
 | 144 | Impressora gasta muita energia? | 1min29 | `videos/144-impressora/video.mp4` |
 | 145 | Ar no modo gotinha gasta menos? | 1min32 | `videos/145-ar-dry/video.mp4` |
+| 146 | Cobertura solar na garagem: vale a pena? | 1min31 | `videos/146-solar-carport/video.mp4` |
+| 147 | Aspirador e robô aspirador gastam muito? | 1min37 | `videos/147-aspirador/video.mp4` |
+| 148 | Máquina de costura gasta muita energia? | 1min39 | `videos/148-maquina-costura/video.mp4` |
+| 149 | Liquidificador potente pesa na conta? | 1min30 | `videos/149-liquidificador/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
