@@ -1,0 +1,5 @@
+Telhado sem face norte ainda serve para energia solar: placas voltadas para leste ou oeste perdem cerca de 10 a 15% (menos em telhado pouco inclinado). O lado sul perde mais de 20%.
+Exemplo: 6 placas ao norte geram ~360 kWh/mês; a leste ou oeste, ~320 kWh (≈ R$ 35 a menos). Uma placa extra de 550 W (~60 kWh) compensa. Sombra pesa mais que a direção.
+Valores aproximados — peça simulação.
+
+#energiasolar #placasolar #telhado #energiafotovoltaica #orientacaosolar #eletrikhub

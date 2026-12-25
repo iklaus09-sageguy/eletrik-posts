@@ -151,6 +151,10 @@
 | 147 | Aspirador e robô aspirador gastam muito? | 1min37 | `videos/147-aspirador/video.mp4` |
 | 148 | Máquina de costura gasta muita energia? | 1min39 | `videos/148-maquina-costura/video.mp4` |
 | 149 | Liquidificador potente pesa na conta? | 1min30 | `videos/149-liquidificador/video.mp4` |
+| 150 | Placa solar virada para leste ou oeste: perde quanto? | 1min32 | `videos/150-solar-orientacao/video.mp4` |
+| 151 | Panela de arroz no modo aquecer gasta? | 1min27 | `videos/151-panela-arroz/video.mp4` |
+| 152 | Umidificador de ar gasta muito? | 1min29 | `videos/152-umidificador/video.mp4` |
+| 153 | Fritadeira elétrica de óleo na extensão? | 1min28 | `videos/153-fritadeira/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
