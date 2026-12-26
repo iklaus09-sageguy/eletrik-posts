@@ -1,0 +1,5 @@
+Carro elétrico consome cerca de 15 kWh a cada 100 km: rodando 1.000 km por mês, são ~150 kWh. Uma placa de 550 W gera ~60 kWh/mês, então bastam umas 3 placas a mais (≈ 7 m² de telhado).
+A recarga noturna é coberta pelos créditos gerados de dia. Use wallbox em circuito exclusivo com disjuntor e DR, confira o padrão de entrada e avise o instalador para dimensionar o inversor.
+Valores aproximados — peça simulação.
+
+#energiasolar #carroeletrico #wallbox #energiafotovoltaica #mobilidadeeletrica #eletrikhub

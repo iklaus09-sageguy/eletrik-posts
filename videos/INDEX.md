@@ -155,6 +155,10 @@
 | 151 | Panela de arroz no modo aquecer gasta? | 1min27 | `videos/151-panela-arroz/video.mp4` |
 | 152 | Umidificador de ar gasta muito? | 1min29 | `videos/152-umidificador/video.mp4` |
 | 153 | Fritadeira elétrica de óleo na extensão? | 1min28 | `videos/153-fritadeira/video.mp4` |
+| 154 | Carro elétrico com solar: quantas placas a mais? | 1min35 | `videos/154-solar-carro/video.mp4` |
+| 155 | Torradeira e máquina de pão gastam muito? | 1min32 | `videos/155-torradeira/video.mp4` |
+| 156 | Projetor ou TV: qual gasta mais? | 1min35 | `videos/156-projetor/video.mp4` |
+| 157 | Compressor de ar em qualquer tomada? | 1min29 | `videos/157-compressor-ar/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
