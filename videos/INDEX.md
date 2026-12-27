@@ -159,6 +159,10 @@
 | 155 | Torradeira e máquina de pão gastam muito? | 1min32 | `videos/155-torradeira/video.mp4` |
 | 156 | Projetor ou TV: qual gasta mais? | 1min35 | `videos/156-projetor/video.mp4` |
 | 157 | Compressor de ar em qualquer tomada? | 1min29 | `videos/157-compressor-ar/video.mp4` |
+| 158 | Conta de R$ 150: energia solar ainda vale a pena? | 1min33 | `videos/158-solar-conta-baixa/video.mp4` |
+| 159 | Esmerilhadeira e serra: qual tomada usar? | 1min43 | `videos/159-esmerilhadeira/video.mp4` |
+| 160 | Geladeira transportada deitada: pode ligar na hora? | 1min33 | `videos/160-geladeira-deitada/video.mp4` |
+| 161 | Parafusadeira: pode deixar no carregador direto? | 1min35 | `videos/161-parafusadeira/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
