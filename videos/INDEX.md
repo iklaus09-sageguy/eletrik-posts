@@ -163,6 +163,10 @@
 | 159 | Esmerilhadeira e serra: qual tomada usar? | 1min43 | `videos/159-esmerilhadeira/video.mp4` |
 | 160 | Geladeira transportada deitada: pode ligar na hora? | 1min33 | `videos/160-geladeira-deitada/video.mp4` |
 | 161 | Parafusadeira: pode deixar no carregador direto? | 1min35 | `videos/161-parafusadeira/video.mp4` |
+| 162 | Dá pra aumentar o sistema solar depois? | 1min33 | `videos/162-solar-ampliar/video.mp4` |
+| 163 | Protetor de tomada protege a criança? | 1min32 | `videos/163-protetor-tomada/video.mp4` |
+| 164 | Bateria do carro: como carregar em casa com segurança | 1min30 | `videos/164-carregador-bateria/video.mp4` |
+| 165 | Cobertor elétrico: gasta muito? É seguro? | 1min31 | `videos/165-cobertor-eletrico/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

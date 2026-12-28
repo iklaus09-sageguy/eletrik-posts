@@ -1,0 +1,5 @@
+Dá para ampliar o sistema solar, mas o inversor tem limite: muitos aceitam cerca de 30% a mais de placas que a sua potência. Inversor de 3 kW com 3,3 kWp comporta até ~3,9 kWp, ou seja, mais uma placa.
+Aumento maior (ex.: ar-condicionado novo, +150 kWh/mês) pede outro inversor ou microinversores. Placa de modelo diferente vai em entrada separada, conectores devem ser compatíveis e a distribuidora precisa aprovar antes.
+Valores aproximados — peça simulação.
+
+#energiasolar #inversorsolar #placasolar #energiafotovoltaica #lei14300 #eletrikhub

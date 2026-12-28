@@ -1,0 +1,5 @@
+Com a mão molhada, a resistência do corpo pode cair para ~1.000 Ω: em 127 V passam ~127 mA, mais de 4 vezes o nível perigoso (~30 mA). O padrão NBR 14136 ajuda, mas grampo e arame ainda entram no furo.
+O que protege de verdade: DR de 30 mA no quadro (exigido pela NBR 5410), tomadas com obturador e protetor de encaixe nas tomadas baixas. Em caso de choque, não toque na vítima: desligue o disjuntor e ligue 192.
+Conteúdo informativo.
+
+#segurancaeletrica #criancas #tomada #disjuntorDR #nbr5410 #eletrikhub

@@ -1,0 +1,5 @@
+Bateria de carro de 12 V e 60 Ah pela metade precisa de ~30 Ah: com carregador de 10 A, cerca de 4 horas e ~0,5 kWh, menos de R$ 1. O risco não é o consumo, é o hidrogênio liberado na carga.
+Ordem certa: carregador desligado e local ventilado, garra vermelha no positivo, preta no negativo ou no chassi, e só então ligar na tomada. Para retirar, desligue primeiro. Bateria estufada ou vazando não deve ser carregada.
+Conteúdo informativo.
+
+#bateriadecarro #carregadordebateria #mecanica #segurancaeletrica #dicasautomotivas #eletrikhub
