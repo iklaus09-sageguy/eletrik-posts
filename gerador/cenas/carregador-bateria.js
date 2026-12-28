@@ -1,0 +1,29 @@
+/* EletriK - Carregador de bateria de carro */
+const batC = () => `<rect x="-90" y="-50" width="180" height="110" rx="10" fill="#3A4152" class="ol"/><rect x="-70" y="-68" width="34" height="20" rx="4" fill="#E0301E" class="ol" style="stroke-width:4"/><rect x="36" y="-68" width="34" height="20" rx="4" fill="${K.navy}" class="ol" style="stroke-width:4"/>${T(-53,-80,28,'+',{c:'r9',fill:'#E0301E'})}${T(53,-80,28,'−',{c:'r9',fill:K.navy})}${T(0,20,30,'12 V',{c:'r9',fill:'#fff'})}`;
+const chC = () => `<rect x="-70" y="-50" width="140" height="100" rx="14" fill="${K.orange}" class="ol"/><rect x="-46" y="-30" width="92" height="36" rx="6" fill="${K.navy}"/>${T(0,-4,22,'10 A',{c:'r9',fill:'#7FFFB0'})}<path d="M-30,50 Q-40,90 -80,100 M30,50 Q40,90 80,100" stroke="${K.navy}" stroke-width="7" fill="none"/><rect x="-100" y="92" width="34" height="18" rx="4" fill="#E0301E"/><rect x="66" y="92" width="34" height="18" rx="4" fill="#3A4152"/>`;
+const IT=[['carregador DESLIGADO, VENTILADO',`<g transform="scale(.45)">${plugIcon()}</g>`],['VERMELHA no POSITIVO',`<rect x="-16" y="-10" width="32" height="20" rx="4" fill="#E0301E"/>`],['PRETA no negativo ou CHASSI',`<rect x="-16" y="-10" width="32" height="20" rx="4" fill="#3A4152"/>`],['SÓ AGORA liga na tomada',`<g transform="scale(.45)">${outletIcon()}</g>`]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'BATERIA DO CARRO') + T(540,495,84,'CARREGAR EM CASA') +
+    T(540,640,100,'ORDEM CERTA',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(-100,40)">${batC()}</g><g transform="translate(120,-20) scale(.9)">${chC()}</g>`)}</g>` + kikoCover() + coverBanner('CARRO'),
+  titles: [[0,2,'De qualquer jeito?','jeito'],[3,4,'Mas atenção!','atenção'],[5,5,'Garra invertida','invertida'],[6,6,'Fica até o final!','final'],[7,7,'Ampère-hora','hora'],
+    [8,11,'A conta','conta'],[12,16,'4 passos','passos'],[17,17,'Bateria estufada','estufada'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-20,40) scale(1.2)">${batC()}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('Prende as garras','de qualquer jeito!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('hg', box(880,460,'gás hidrogênio',`<g transform="translate(-250,40)">${batC()}</g><g transform="translate(-250,-90) scale(.5)">${sparkIcon()}</g>${T(170,-50,36,'carregando solta',{c:'r9',fill:K.navy})}${T(170,15,40,'HIDROGÊNIO',{c:'r9',fill:K.orange})}${T(170,80,38,'faísca: EXPLOSÃO',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('gi', box(440,440,'garra invertida',`<g transform="translate(0,-20) scale(.9)">${batC()}</g>${T(0,110,32,'+ no −',{c:'r9',fill:K.navy})}${T(0,155,32,'QUEIMA o carregador',{c:'r9',fill:'#E0301E'})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','O tempo',T(0,72,56,'4 h',{c:'r9',fill:K.blue})],['2','O gasto',T(0,70,60,'R$',{c:'r9',fill:'#22A55A'})],['3','A ordem',T(0,72,48,'1-2-3',{c:'r9',fill:K.orange})]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('ah', box(880,460,'ampère-hora',`<g transform="translate(-250,40)">${batC()}</g>${T(170,-50,40,'bateria: 12 V',{c:'r9',fill:K.navy})}${T(170,15,44,'~60 Ah',{c:'r9',fill:K.blue})}${T(170,80,36,'Ah: quanto ela GUARDA',{c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,42,'pela metade: faltam ~30 Ah')}`+sub('c1',0,0,`${T(0,-95,44,'carregador 10 A + perdas ≈ 4 h',{c:'r9',fill:K.blue})}`)+sub('c2',0,0,`${T(0,-15,38,'12 V × 30 Ah ≈ 360 Wh → 0,5 kWh ≈ R$ 0,45',{c:'r9',fill:'#22A55A'})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,125,44,'energia: quase NADA',{c:'r9',fill:'#22A55A'})}${T(0,185,44,'importa: SEGURANÇA',{c:'r9',fill:'#E0301E'})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('es', box(880,460,'bateria estufada',`<g transform="translate(-250,0) scale(.9)">${alertIcon()}</g>${T(170,-50,36,'estufada, VAZANDO',{c:'r9',fill:K.navy})}${T(170,15,40,'NÃO carrega',{c:'r9',fill:'#E0301E'})}${T(170,80,36,'nada de FOGO perto',{c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,44,'GARRAS PRIMEIRO',{c:'r9',fill:K.blue})}${T(0,10,50,'TOMADA POR ÚLTIMO',{c:'r9',fill:'#22A55A'})}`+sub('rr',0,120,pill(400,80,'tirar: tomada antes',K.orange,'#fff',34))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-260,30) scale(.8)">${batC()}</g>${T(-120,-60,38,'~4 h, < R$ 1',{a:'start',c:'r9',fill:'#22A55A'})}${T(-120,0,38,'lugar VENTILADO',{a:'start',c:'r9',fill:K.blue})}${T(-120,60,38,'ordem CERTA',{a:'start',c:'r9',fill:K.orange})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
