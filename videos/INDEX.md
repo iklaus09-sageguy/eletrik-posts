@@ -167,6 +167,10 @@
 | 163 | Protetor de tomada protege a criança? | 1min32 | `videos/163-protetor-tomada/video.mp4` |
 | 164 | Bateria do carro: como carregar em casa com segurança | 1min30 | `videos/164-carregador-bateria/video.mp4` |
 | 165 | Cobertor elétrico: gasta muito? É seguro? | 1min31 | `videos/165-cobertor-eletrico/video.mp4` |
+| 166 | Energia solar na casa de praia: vale a pena? | 1min28 | `videos/166-solar-praia/video.mp4` |
+| 167 | Fita de LED na sanca: qual fonte usar? | 1min32 | `videos/167-fita-led/video.mp4` |
+| 168 | Pilha recarregável vale a pena? | 1min27 | `videos/168-pilha-recarregavel/video.mp4` |
+| 169 | Furadeira ou martelete: qual usar em casa? | 1min36 | `videos/169-furadeira/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

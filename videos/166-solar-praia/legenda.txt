@@ -1,0 +1,5 @@
+Casa de praia que gasta ~100 kWh por mês, descontada a taxa mínima (~50 kWh no bifásico), compensa só ~50 kWh: cerca de R$ 45/mês, pouco para um sistema próprio. A placa, porém, gera o ano inteiro.
+Com autoconsumo remoto (mesmo CPF e mesma distribuidora), o crédito vai para a casa principal: somando 400 kWh, ~7 placas pagam as duas contas. Use estrutura de alumínio e parafusos inox contra a maresia, e não desligue o disjuntor do sistema ao sair.
+Valores aproximados — peça simulação.
+
+#energiasolar #casadepraia #autoconsumoremoto #placasolar #energiafotovoltaica #eletrikhub

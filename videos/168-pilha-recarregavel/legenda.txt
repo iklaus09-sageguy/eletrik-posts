@@ -1,0 +1,4 @@
+Controle de videogame que consome 2 pilhas a cada 2 semanas gasta ~50 pilhas por ano (≈ R$ 200). Quatro recarregáveis NiMH com carregador custam ~R$ 120 e se pagam em ~7 meses; a energia para recarregar fica abaixo de R$ 2 por ano.
+Em controle de TV e relógio, de consumo baixo, a pilha comum dura mais de um ano e a troca não compensa. Use carregador com desligamento automático, nunca recarregue pilha comum e descarte em ponto de coleta.
+
+#pilharecarregavel #economia #sustentabilidade #videogame #dicasdecasa #eletrikhub

@@ -1,0 +1,4 @@
+10 m de fita de 10 W/m somam 100 W: em 12 V são ~8,3 A, então a fonte deve ser de 10 A (20% de folga). Ligada 5 h por dia, gasta ~15 kWh por mês, cerca de R$ 13.
+Fonte fechada no gesso sem ventilação aquece e falha; deixe-a ventilada e com acesso para manutenção. Use perfil de alumínio, alimente fitas acima de ~5 m pelas duas pontas e prefira 24 V em trechos longos.
+
+#fitadeled #sanca #iluminacao #led #projetoeletrico #eletrikhub
