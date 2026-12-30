@@ -1,0 +1,4 @@
+Apagada pelo aplicativo, a lâmpada Wi-Fi continua conectada e consome ~0,5 W: cerca de 0,36 kWh por mês (≈ R$ 0,30) por lâmpada. Acesa, uma de 9 W por 5 h/dia gasta ~1,35 kWh.
+O interruptor da parede deve ficar sempre ligado (ou trocado por interruptor inteligente). A maioria funciona só em Wi-Fi 2,4 GHz, não deve ser ligada em dimmer comum e pode piscar com interruptor de luz-guia.
+
+#lampadainteligente #casainteligente #automacao #wifi #consumodeenergia #eletrikhub

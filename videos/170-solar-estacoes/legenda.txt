@@ -1,0 +1,5 @@
+A placa responde à irradiação, não ao calor: perde ~0,4% por °C acima de 25 °C, e a 65 °C no telhado de verão são cerca de 16% a menos. Um sistema de 3 kWp gera ~360 kWh/mês na média, ~420 no verão e ~290 no inverno.
+A variação fica perto de 30%, não o dobro, e o crédito do verão cobre o inverno. Para avaliar, compare o mesmo mês do ano anterior; queda grande nesse comparativo indica sujeira, sombra ou defeito.
+Valores aproximados — peça simulação.
+
+#energiasolar #geracaosolar #placasolar #energiafotovoltaica #creditosdeenergia #eletrikhub

@@ -171,6 +171,10 @@
 | 167 | Fita de LED na sanca: qual fonte usar? | 1min32 | `videos/167-fita-led/video.mp4` |
 | 168 | Pilha recarregável vale a pena? | 1min27 | `videos/168-pilha-recarregavel/video.mp4` |
 | 169 | Furadeira ou martelete: qual usar em casa? | 1min36 | `videos/169-furadeira/video.mp4` |
+| 170 | Solar no inverno: a geração cai muito? | 1min32 | `videos/170-solar-estacoes/video.mp4` |
+| 171 | Spot de LED: quantos colocar e quanto gasta? | 1min41 | `videos/171-spot-led/video.mp4` |
+| 172 | Lâmpada Wi-Fi gasta energia apagada? | 1min33 | `videos/172-lampada-wifi/video.mp4` |
+| 173 | Barbeador no banheiro molhado: pode? | 1min24 | `videos/173-barbeador/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.
