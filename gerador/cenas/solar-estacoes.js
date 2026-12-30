@@ -1,0 +1,31 @@
+/* EletriK - Solar verão x inverno */
+const pvE = (c=K.blue) => `<g transform="rotate(-12)"><rect x="-80" y="-45" width="160" height="90" rx="6" fill="${c}" class="ol"/><path d="M-27,-45 V45 M27,-45 V45 M-80,0 H80" stroke="#7FA2FF" stroke-width="4"/></g>`;
+const sunE = (r=30) => `<circle r="${r}" fill="#FFC21A" class="ol" style="stroke-width:4"/>`;
+const thermE = (hot=true) => `<rect x="-14" y="-70" width="28" height="110" rx="14" fill="#fff" class="ol"/><circle cy="50" r="24" fill="${hot?'#E0301E':'#3A8DFF'}" class="ol"/><rect x="-6" y="${hot?-55:0}" width="12" height="${hot?100:45}" rx="6" fill="${hot?'#E0301E':'#3A8DFF'}"/>`;
+const barsE = () => [[-160,420,'#FF6A13','verão'],[0,360,K.blue,'média'],[160,290,'#3A8DFF','inverno']].map(([x,v,c,l])=>`<rect x="${x-50}" y="${-v/3+60}" width="100" height="${v/3}" rx="8" fill="${c}" class="ol" style="stroke-width:4"/>${T(x,-v/3+45,30,String(v),{c:'r9',fill:K.navy})}${T(x,100,26,l,{c:'r9',fill:K.navy})}`).join('');
+const IT=[['compara o MESMO mês do ano anterior',T(0,10,22,'12m',{c:'r9',fill:K.blue})],['projeto pela MÉDIA do ano',`<rect x="-20" y="-4" width="40" height="8" rx="4" fill="${K.blue}"/>`],['espaço EMBAIXO: ventila',`<g transform="scale(.2)">${pvE()}</g>`],['no SUL a diferença é MAIOR',T(0,10,24,'S',{c:'r9',fill:K.orange})]];
+VIDEO({
+  cover: () => coverBase() + T(540,410,84,'SOLAR NO INVERNO') + T(540,495,84,'GERA MENOS?') +
+    T(540,640,100,'~30%, NÃO 2×',{c:'r9',fill:K.orange,extra:'paint-order="stroke" stroke="#fff" stroke-width="12"'}) +
+    `<g transform="translate(600,1000) scale(.85)">${box(480,460,null,`<g transform="translate(0,-10) scale(.8)">${barsE()}</g>`)}</g>` + kikoCover() + coverBanner('SOLAR'),
+  titles: [[0,2,'Gera o dobro no verão?','verão'],[3,4,'Mas atenção!','atenção'],[5,5,'Verão × inverno','inverno'],[6,6,'Fica até o final!','final'],[7,7,'O efeito do calor','calor'],
+    [8,11,'A conta','conta'],[12,16,'4 dicas','dicas'],[17,17,'Caiu muito?','Caiu'],[18,18,'Regra de ouro','ouro'],[19,19,'Resumindo',''],[20,21,null,null]].map(([a,b,txt,kw])=>[S[a], b+1<S.length?S[b+1]:D+1, txt, kw]),
+  clacks: [], palp: {in:s(1), out:s(3)}, kikoIn: s(3), cta: 20,
+  point: [[3,3],[7,7],[8,8],[12,12],[18,18]], worry: [[5,5],[17,17]], drop: [], sizzle: [], events: [],
+  specs: () => {
+    el('nA', box(480,460,null,`<g transform="translate(-30,40) scale(1.1)">${pvE()}</g><g transform="translate(-120,-110)">${sunE(40)}</g><g transform="translate(170,-150) scale(.5)">${bigQ()}</g>`), {x:540,y:560, in:s(0), out:s(4)});
+    el('bubble', bubbleSVG('No verão gera','o DOBRO!'), {x:540,y:880, in:s(1,.2), out:s(2,.1), sfx:'boing'});
+    el('jTag', pill(320,84,'será?',K.navy,'#fff',46), {x:540,y:880, in:s(2,.1), out:s(4)});
+    el('sc', box(880,460,'sol × calor',`<g transform="translate(-280,30) scale(.8)">${pvE()}</g><g transform="translate(-170,-20) scale(.9)">${thermE()}</g><g transform="translate(-330,-100)">${sunE(28)}</g>${T(170,-50,38,'gosta de SOL',{c:'r9',fill:'#22A55A'})}${T(170,15,38,'não de CALOR',{c:'r9',fill:K.orange})}${T(170,80,38,'quente: gera MENOS',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(4), out:s(5)});
+    el('vi', box(440,440,'verão × inverno',`${T(-100,-110,30,'VERÃO',{c:'r9',fill:K.orange})}${T(100,-110,30,'INVERNO',{c:'r9',fill:'#3A8DFF'})}${T(-100,-50,24,'dia longo',{c:'r9',fill:K.navy})}${T(-100,-10,24,'chuva e calor',{c:'r9',fill:K.navy})}${T(100,-50,24,'sol baixo',{c:'r9',fill:K.navy})}${T(100,-10,24,'dia curto',{c:'r9',fill:K.navy})}<path d="M0,-130 V20" stroke="#E8ECF5" stroke-width="4"/>${T(0,110,30,'cada um perde',{c:'r9',fill:K.navy})}${T(0,150,30,'de um jeito',{c:'r9',fill:K.blue})}`), {x:470,y:620, in:s(5,.1), out:s(6)});
+    [['1','As estações',`<g transform="translate(0,60)">${sunE(26)}</g>`],['2','O calor',`<g transform="translate(0,55) scale(.45)">${thermE()}</g>`],['3','O crédito',T(0,70,56,'kWh',{c:'r9',fill:'#22A55A'})]]
+      .forEach(([n,l,ic],i)=>el('prev'+i, previewCard(n,l,ic), {x:[195,540,885][i], y:620, in:s(6,[.2,.45,.72][i]), out:s(7)}));
+    el('ec', box(880,460,'o efeito do calor',`<g transform="translate(-250,0)">${thermE()}</g>${T(-180,-60,36,'65 °C',{c:'r9',fill:'#E0301E'})}${T(170,-50,40,'−0,4% por GRAU',{c:'r9',fill:K.orange})}${T(170,15,36,'acima de 25 °C',{c:'r9',fill:K.navy})}${T(170,80,36,'verão: placa a ~65 °C',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(7), out:s(8)});
+    el('ct', box(880,500,null,`${T(0,-170,42,'40 °C × 0,4% ≈ −16% no calor')}`+sub('c1',0,0,`${T(0,-95,44,'3 kWp: média ~360 kWh/mês',{c:'r9',fill:K.blue})}`)+sub('c2',0,0,`${T(0,-15,42,'verão ~420 · inverno ~290 → ~30%',{c:'r9',fill:K.orange})}`)+sub('c3',0,0,`<rect x="-400" y="40" width="800" height="4" fill="#E8ECF5"/>${T(0,125,44,'sobra do verão vira CRÉDITO',{c:'r9',fill:'#22A55A'})}${T(0,185,42,'e paga o INVERNO',{c:'r9',fill:K.navy})}`)), {x:540,y:640, in:s(8), out:s(12), subs:[['c1',s(9)],['c2',s(10)],['c3',s(11)]]});
+    el('ol', box(900,540,null,IT.map(([l,ic],i)=>sub('it'+i,0,-180+i*120,`<rect x="-420" y="-50" width="840" height="100" rx="22" fill="#E8ECF5"/><circle cx="-370" cy="0" r="32" fill="${K.blue}" class="ol" style="stroke-width:4"/>${T(-370,13,36,i+1,{c:'r9',fill:'#fff'})}<g transform="translate(-275,0)">${ic}</g>${T(-215,12,30,l,{a:'start'})}`)).join('')), {x:540,y:640, in:s(12,.3), out:s(17), subs:IT.map((g,i)=>['it'+i,s(13+i)])});
+    el('cm', box(880,460,'caiu muito?',`<g transform="translate(-250,0) scale(.9)">${alertIcon()}</g>${T(170,-50,36,'caiu no MESMO mês?',{c:'r9',fill:K.navy})}${T(170,15,36,'não é a estação',{c:'r9',fill:K.blue})}${T(170,80,36,'SUJEIRA ou DEFEITO',{c:'r9',fill:'#E0301E'})}`), {x:540,y:620, in:s(17), out:s(18)});
+    el('rule', box(880,440,null,`${T(0,-80,42,'avalia no ANO inteiro',{c:'r9',fill:K.blue})}${T(0,10,46,'O VERÃO PAGA O INVERNO',{c:'r9',fill:'#22A55A'})}`+sub('rr',0,120,pill(380,80,'crédito equilibra',K.orange,'#fff',34))), {x:540,y:620, in:s(18), out:s(19), subs:[['rr',s(18,.6)]]});
+    el('resumo', box(880,460,null,`<g transform="translate(-270,20) scale(.7)">${pvE()}</g>${T(-140,-60,36,'calor: −16%',{a:'start',c:'r9',fill:'#E0301E'})}${T(-140,0,36,'varia ~30% no ano',{a:'start',c:'r9',fill:K.blue})}${T(-140,60,36,'crédito EQUILIBRA',{a:'start',c:'r9',fill:'#22A55A'})}`), {x:540,y:620, in:s(19), out:s(20)});
+  },
+  fx: (t) => {},
+});
