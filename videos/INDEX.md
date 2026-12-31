@@ -175,6 +175,10 @@
 | 171 | Spot de LED: quantos colocar e quanto gasta? | 1min41 | `videos/171-spot-led/video.mp4` |
 | 172 | Lâmpada Wi-Fi gasta energia apagada? | 1min33 | `videos/172-lampada-wifi/video.mp4` |
 | 173 | Barbeador no banheiro molhado: pode? | 1min24 | `videos/173-barbeador/video.mp4` |
+| 174 | Telha solar ou placa comum: qual vale mais? | 1min34 | `videos/174-telha-solar/video.mp4` |
+| 175 | Freezer extra na festa: pode ligar no benjamim? | 1min32 | `videos/175-freezer-festa/video.mp4` |
+| 176 | Carregador sem fio gasta mais que o de cabo? | 1min24 | `videos/176-carregador-sem-fio/video.mp4` |
+| 177 | Esterilizador de mamadeira: gasta muito? É seguro? | 1min31 | `videos/177-esterilizador/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

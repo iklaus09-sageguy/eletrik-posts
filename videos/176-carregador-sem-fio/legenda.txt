@@ -1,0 +1,4 @@
+Bateria de 4.500 mAh guarda ~17 Wh. Pelo cabo, com perdas, gasta ~20 Wh por carga; no carregador sem fio (indução), ~28 Wh, cerca de 40% a mais. No mês, a diferença é de ~0,24 kWh, uns R$ 0,20.
+O custo real é o calor na bateria. Centralize o celular, retire capinha grossa, anel de metal e cartões, use base com certificação Anatel e nunca deixe moeda ou chave sobre a base.
+
+#carregadorsemfio #celular #bateria #consumodeenergia #tecnologia #eletrikhub
