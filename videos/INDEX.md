@@ -179,6 +179,10 @@
 | 175 | Freezer extra na festa: pode ligar no benjamim? | 1min32 | `videos/175-freezer-festa/video.mp4` |
 | 176 | Carregador sem fio gasta mais que o de cabo? | 1min24 | `videos/176-carregador-sem-fio/video.mp4` |
 | 177 | Esterilizador de mamadeira: gasta muito? É seguro? | 1min31 | `videos/177-esterilizador/video.mp4` |
+| 178 | Bandeira vermelha: quem tem solar paga também? | 1min33 | `videos/178-solar-bandeira/video.mp4` |
+| 179 | Casa alagou: o que fazer com a parte elétrica | 1min31 | `videos/179-casa-alagou/video.mp4` |
+| 180 | Geladeira fazendo barulho: normal ou defeito? | 1min34 | `videos/180-geladeira-barulho/video.mp4` |
+| 181 | Fotocélula: a luz que acende sozinha | 1min37 | `videos/181-fotocelula/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

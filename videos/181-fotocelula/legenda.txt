@@ -1,0 +1,4 @@
+A fotocélula liga a luz ao escurecer e desliga ao amanhecer. Com LED de 15 W por 12 h/noite, são ~5,4 kWh por mês (≈ R$ 5); uma lâmpada antiga de 100 W gastaria ~R$ 32.
+Luz piscando à noite costuma ser o sensor vendo a própria lâmpada: instale-o virado para o céu, longe de lâmpadas, postes e sombras. Confira potência e tensão e use modelo compatível com LED. Luz acesa de dia o tempo todo geralmente indica fotocélula queimada.
+
+#fotocelula #iluminacao #led #economiadeenergia #instalacaoeletrica #eletrikhub

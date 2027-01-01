@@ -1,0 +1,5 @@
+A bandeira tarifária incide sobre os kWh faturados, e o crédito solar reduz esses kWh. Na vermelha patamar 2 (~R$ 8 a cada 100 kWh), uma casa de 400 kWh paga ~R$ 32 a mais; com solar compensando 350 kWh, sobra bandeira só sobre ~50 kWh (~R$ 4).
+Como o crédito é em kWh e não em reais, ele vale mais quando a tarifa sobe. A taxa mínima continua pagando bandeira e, pela Lei 14.300, parte do Fio B é cobrada sobre a energia compensada. Confira os valores vigentes na ANEEL.
+Valores aproximados — peça simulação.
+
+#energiasolar #bandeiratarifaria #contadeluz #lei14300 #energiafotovoltaica #eletrikhub
