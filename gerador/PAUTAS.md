@@ -6,7 +6,7 @@ Disjuntor caindo · Tomada derretendo · DR desarmando · Chuveiro queimando res
 
 ## Ideias em aberto
 - Tomada inteligente (Wi-Fi): o que dá pra automatizar
-- Bebedouro de galão: gasta muito? Pode ficar ligado?
+- Inversor veicular (12 V → 127 V): o que dá pra ligar no carro
 - Timer de tomada: economiza mesmo?
 
 
