@@ -183,6 +183,10 @@
 | 179 | Casa alagou: o que fazer com a parte elétrica | 1min31 | `videos/179-casa-alagou/video.mp4` |
 | 180 | Geladeira fazendo barulho: normal ou defeito? | 1min34 | `videos/180-geladeira-barulho/video.mp4` |
 | 181 | Fotocélula: a luz que acende sozinha | 1min37 | `videos/181-fotocelula/video.mp4` |
+| 182 | Solar e tarifa branca: combina? | 1min34 | `videos/182-solar-tarifa-branca/video.mp4` |
+| 183 | Tomada inteligente: dá pra ligar qualquer aparelho? | 1min32 | `videos/183-tomada-inteligente/video.mp4` |
+| 184 | Timer de tomada: economiza mesmo? | 1min33 | `videos/184-timer-tomada/video.mp4` |
+| 185 | Inversor de carro: o que dá pra ligar? | 1min44 | `videos/185-inversor-veicular/video.mp4` |
 
 ## Não encontrados no container
 Nenhum.

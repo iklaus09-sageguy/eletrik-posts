@@ -1,0 +1,5 @@
+Em 12 V, a corrente é ~10 vezes maior que em 127 V para a mesma potência. O acendedor de cigarro tem fusível de ~10 A, o que limita o inversor a ~120 W: notebook de 65 W (~6 A) cabe; cafeteira de 800 W puxa ~75 A e só funciona com ligação direta na bateria, cabo grosso, fusível e motor ligado.
+Para motores e eletrônicos sensíveis, prefira inversor de onda senoidal pura, e mantenha-o ventilado. Nunca deixe o carro ligado em garagem fechada: o monóxido de carbono do escapamento mata sem cheiro.
+Conteúdo informativo.
+
+#inversor #carro #viagem #12volts #segurancaeletrica #eletrikhub

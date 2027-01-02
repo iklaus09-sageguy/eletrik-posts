@@ -1,0 +1,4 @@
+A tomada inteligente tem um relé interno, normalmente de 10 A: em 127 V isso dá ~1.270 W no máximo. Airfryer de 1.500 W puxa ~11,8 A e passa do limite; em 220 V cai para ~6,8 A. O consumo em standby no Wi-Fi fica abaixo de R$ 1 por mês.
+Use para luminária, cafeteira, aquário e carregadores, e aproveite a medição para achar o aparelho que mais gasta. Não use em geladeira com horário programado, chuveiro ou com benjamim. Tomada quente, com cheiro ou estalando: retire e não use mais.
+
+#tomadainteligente #casainteligente #automacao #segurancaeletrica #eletricista #eletrikhub

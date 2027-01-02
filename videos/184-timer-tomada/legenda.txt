@@ -1,0 +1,4 @@
+O timer só economiza em aparelho que ficaria ligado à toa. Um aquecedor de 1.500 W esquecido 4 h a mais por noite gasta 6 kWh/dia, ~180 kWh/mês (≈ R$ 160). Em 127 V ele puxa ~11,8 A: use timer de 20 A ou ligue em 220 V.
+Bons usos: luz de jardim e vitrine, carregador de patinete e bicicleta elétrica, aquário e aquecedor com timer adequado. Nunca use timer em geladeira, freezer ou ar-condicionado: religar o compressor fora de hora pode queimá-lo.
+
+#timer #economiadeenergia #contadeluz #dicasdecasa #instalacaoeletrica #eletrikhub
